@@ -143,3 +143,13 @@ footer { border-top: 1px solid var(--line); padding-block: 22px 40px; font-size:
   .logo.big.mono { font-size: 22px; }
   .lead { font-size: 16.5px; }
 }
+
+/* DOI badge (Zenodo archive) and "How to cite" */
+.doi { display: inline-flex; align-self: flex-start; width: fit-content; margin-top: 2px; border-radius: 6px; overflow: hidden;
+       font: 500 12px/1 var(--mono); text-decoration: none; border: 1px solid var(--line, #dde3ec); }
+.doi span { padding: 5px 8px; }
+.doi span:first-child { background: #3a3f47; color: #fff; }
+.doi span:last-child { background: var(--chip); color: var(--ink); }
+.doi:hover span:last-child { background: var(--accent); color: #fff; }
+.cite .ref { font-size: 14.5px; line-height: 1.5; padding: 10px 14px; background: var(--chip); border-radius: 8px;
+             border-left: 3px solid var(--accent); overflow-wrap: anywhere; }

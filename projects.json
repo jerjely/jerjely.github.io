@@ -65,7 +65,8 @@
    "Stratification vs ChAT bands",
    "Needs a CAVE token"
   ],
-  "slug": "chatlas"
+  "slug": "chatlas",
+  "doi": "10.5281/zenodo.24637628"
  },
  {
   "group": "Lab management",
@@ -150,7 +151,8 @@
    "Length, angle, speed, coiling",
    "Trained network for head and tail"
   ],
-  "slug": "wriggle"
+  "slug": "wriggle",
+  "doi": "10.5281/zenodo.24637565"
  },
  {
   "group": "Rigs",

@@ -42,6 +42,30 @@ def logo(p, root, cls="logo"):
     return f'<div class="{cls} mono" aria-hidden="true">{E(p["mono"] or p["name"][:3].upper())}</div>'
 
 
+def doi_badge(p):
+    """A DOI badge (Zenodo archive of a release) for apps that have one: "doi" in projects.json."""
+    if not p.get("doi"):
+        return ""
+    d = E(p["doi"])
+    return (f'<a class="doi" href="https://doi.org/{d}" title="Archived on Zenodo: cite this DOI">'
+            f'<span>DOI</span><span>{d}</span></a>')
+
+
+def cite_block(p):
+    """How to cite, on the app page."""
+    if not p.get("doi"):
+        return ""
+    d = E(p["doi"])
+    return f"""
+  <section class="cite">
+    <h2 class="label">How to cite</h2>
+    <p>If you use {E(p['name'])} in published work, please cite the software archive on Zenodo:</p>
+    <p class="ref">Szarka, G. <em>{E(p['name'])}: {E(p['long'][0].lower() + p['long'][1:])}</em> [software]. Zenodo.
+      <a href="https://doi.org/{d}">https://doi.org/{d}</a></p>
+  </section>
+"""
+
+
 def panel_attrs(p):
     a = f'data-repo="{E(p["repo"])}"'
     if p.get("soon"):
@@ -87,6 +111,7 @@ def build_index(P):
       <ul class="facts">{facts}</ul>
       <div class="dl" data-dl></div>
       <div class="meta" data-meta><a class="more" href="apps/{p['slug']}.html">More about {E(p['name'])} →</a></div>
+      {doi_badge(p)}
     </div>
   </article>
 """)
@@ -134,6 +159,7 @@ def build_app(p, P):
       <h2 class="label">Download</h2>
       <div class="dl" data-dl></div>
       <div class="meta" data-meta></div>
+      {doi_badge(p)}
     </div>
   </section>
 
@@ -149,7 +175,7 @@ def build_app(p, P):
     <p class="doc-links" data-doc-links><a class="btn" href="https://github.com/{OWNER}/{E(p['repo'])}#readme">Read the README</a>
       <a class="btn" href="https://github.com/{OWNER}/{E(p['repo'])}">Source code</a></p>
   </section>
-</article>
+{cite_block(p)}</article>
 
 {FIRST_START}
 
