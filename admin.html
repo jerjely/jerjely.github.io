@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin – downloads and traffic</title>
+<link rel="icon" href="assets/wriggle.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .adm { max-width: 1100px; margin: 0 auto; padding: 28px 20px 60px; font-family: var(--body); color: var(--ink); }
+  .adm h1 { font-family: var(--display); font-size: 28px; margin: 4px 0 2px; }
+  .adm .sub { color: var(--muted); margin: 0 0 22px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 18px; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .adm input[type=password] { flex: 1; min-width: 260px; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--line);
+                              background: var(--bg); color: var(--ink); font-family: var(--mono); font-size: 13px; }
+  .adm button { padding: 9px 14px; border-radius: 8px; border: 0; background: var(--btn); color: var(--btn-ink); font-weight: 600; cursor: pointer; }
+  .adm button.ghost { background: var(--chip); color: var(--ink); }
+  .adm label { color: var(--muted); font-size: 14px; }
+  .adm details { color: var(--muted); font-size: 14px; margin-top: 10px; }
+  .adm details li { margin: 3px 0; }
+  .tot { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+  .tot div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; min-width: 150px; }
+  .tot b { display: block; font-family: var(--display); font-size: 26px; }
+  .tot span { color: var(--muted); font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  th { font-weight: 600; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; cursor: pointer; user-select: none; }
+  td.appname { font-weight: 600; }
+  td.appname img { display: inline-block; width: 26px; height: 26px; border-radius: 6px; vertical-align: middle; margin-right: 9px; }
+  tr.sub td { color: var(--muted); font-size: 13px; background: var(--bg); }
+  tr.sub td:first-child { padding-left: 46px; }
+  tr.main { cursor: pointer; }
+  .tok-only { color: var(--muted); }
+  .muted { color: var(--muted); font-size: 13px; }
+  .ok { color: #1f9d55; } .bad { color: #d64545; }
+  .scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<div class="adm">
+  <a href="index.html" class="muted">← jerjely.github.io</a>
+  <h1>Downloads and traffic</h1>
+  <p class="sub">Installer downloads from GitHub Releases, and views, visitors and clones of each repository over the last 14 days.</p>
+
+  <div class="card" id="lock">
+    <div class="row">
+      <input type="password" id="pw" placeholder="Password" autocomplete="current-password">
+      <label><input type="checkbox" id="remember"> stay open on this computer</label>
+      <button id="open">Open</button>
+    </div>
+    <div id="lockmsg" class="muted" style="margin-top:8px"></div>
+  </div>
+
+  <div class="card" id="setup" hidden>
+    <b>Set the password (once)</b>
+    <p class="muted">There is no password yet. Choose one, paste your GitHub token, and press “Make key file”. A file
+      <code>admin-key.json</code> is downloaded: put it in the <code>assets</code> folder of the website and push.
+      The token is stored only encrypted with your password, so the file is safe to publish.</p>
+    <div class="row" style="margin-bottom:8px">
+      <input type="password" id="newpw" placeholder="New password (long is better)" autocomplete="new-password">
+      <input type="password" id="newpw2" placeholder="Again" autocomplete="new-password">
+    </div>
+    <div class="row">
+      <input type="password" id="newtok" placeholder="GitHub token (github_pat_…), optional: without it only downloads are shown" autocomplete="off">
+      <button id="mkkey">Make key file</button>
+    </div>
+    <details>
+      <summary>How to make the token (about a minute)</summary>
+      <ol>
+        <li>GitHub → your picture → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.</li>
+        <li>Name it “website admin”, pick an expiry (e.g. 1 year), Resource owner <b>jerjely</b>, Repository access <b>All repositories</b>.</li>
+        <li>Repository permissions: <b>Administration → Read-only</b> (this is what views and clones need). Nothing else.</li>
+        <li>Copy it and paste it above. It can only read, never change anything.</li>
+      </ol>
+      To change the password or the token later, open <code>admin.html#setup</code> and make a new key file.
+    </details>
+  </div>
+
+  <div id="view" hidden>
+  <div class="row" style="justify-content:flex-end;margin:-8px 0 10px">
+    <span id="msg" class="muted" style="margin-right:auto"></span>
+    <button class="ghost" id="refresh">Refresh</button>
+    <button class="ghost" id="lockbtn">Lock</button>
+  </div>
+  <div class="tot" id="totals"></div>
+
+  <div class="card scroll">
+    <table id="tbl">
+      <thead><tr>
+        <th data-k="name">App</th>
+        <th data-k="total">Downloads (all versions)</th>
+        <th data-k="latest">Latest version</th>
+        <th data-k="win">Windows</th>
+        <th data-k="mac">Mac</th>
+        <th data-k="other">Other files</th>
+        <th data-k="views">Views 14 d</th>
+        <th data-k="uviews">Visitors 14 d</th>
+        <th data-k="clones">Clones 14 d</th>
+        <th data-k="stars">Stars</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="muted">Click an app to see each version. Click a column title to sort. Counts are downloads, not people: your own test downloads and bots count too. Source zips and git clones are not in the download numbers.</p>
+  </div>
+  <div class="card" id="refs" hidden>
+    <b>Where visitors came from (14 days, all repos)</b>
+    <table id="reftbl"><thead><tr><th>Site</th><th>Views</th><th>Visitors</th></tr></thead><tbody></tbody></table>
+  </div>
+  </div>
+</div>
+
+<script>
+const OWNER = "jerjely", KEY = "adminOpen";
+const $ = id => document.getElementById(id);
+let token = "";
+
+// ---- password: the key file holds the token encrypted with AES-GCM, key from the password (PBKDF2, 310k rounds)
+const enc = new TextEncoder(), dec = new TextDecoder();
+const b64 = u => btoa(String.fromCharCode(...new Uint8Array(u)));
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function keyFrom(pw, salt, iter) {
+  const base = await crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: iter, hash: "SHA-256" }, base,
+                                 { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+}
+async function makeKeyFile(pw, tok) {
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), iter = 310000;
+  const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await keyFrom(pw, salt, iter), enc.encode(JSON.stringify({ token: tok })));
+  return { v: 1, iter, salt: b64(salt), iv: b64(iv), ct: b64(ct) };
+}
+async function unlock(pw, K) {      // throws if the password is wrong
+  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(K.iv) }, await keyFrom(pw, unb64(K.salt), K.iter), unb64(K.ct));
+  return JSON.parse(dec.decode(pt));
+}
+async function getKeyFile() {
+  try { const r = await fetch("assets/admin-key.json", { cache: "no-cache" }); return r.ok ? await r.json() : null; } catch (e) { return null; }
+}
+let rows = [], sortK = "total", sortDir = -1, open = new Set();
+
+async function gh(path) {
+  const h = { Accept: "application/vnd.github+json" };
+  if (token) h.Authorization = "Bearer " + token;
+  const r = await fetch("https://api.github.com" + path, { headers: h });
+  if (!r.ok) { const e = new Error(r.status + " " + path); e.status = r.status; throw e; }
+  return r.json();
+}
+const isWin = n => /\.(exe|msi)$/i.test(n);
+const isMac = n => /\.(pkg|dmg)$/i.test(n);
+const fmt = v => v == null ? "–" : v.toLocaleString();
+
+async function loadApp(p) {
+  const row = { name: p.name, repo: p.repo, icon: p.icon || "", total: 0, latest: 0, latestTag: "", win: 0, mac: 0, other: 0,
+                views: null, uviews: null, clones: null, stars: null, rels: [], err: "" };
+  try {
+    const [repo, rels] = await Promise.all([gh(`/repos/${OWNER}/${p.repo}`), gh(`/repos/${OWNER}/${p.repo}/releases?per_page=100`)]);
+    row.stars = repo.stargazers_count;
+    rels.forEach((r, i) => {
+      let n = 0;
+      for (const a of r.assets || []) {
+        n += a.download_count;
+        if (/\.(sha256|txt|md)$/i.test(a.name)) continue;
+        if (isWin(a.name)) row.win += a.download_count; else if (isMac(a.name)) row.mac += a.download_count; else row.other += a.download_count;
+      }
+      row.total += n;
+      row.rels.push({ tag: r.tag_name, date: (r.published_at || "").slice(0, 10), n,
+                      files: (r.assets || []).map(a => [a.name, a.download_count]) });
+      if (i === 0) { row.latest = n; row.latestTag = r.tag_name; }
+    });
+  } catch (e) { row.err = e.status === 404 ? "repo not found or private" : String(e.message); }
+  if (token) {
+    try {
+      const [v, c, rf] = await Promise.all([gh(`/repos/${OWNER}/${p.repo}/traffic/views`), gh(`/repos/${OWNER}/${p.repo}/traffic/clones`),
+                                           gh(`/repos/${OWNER}/${p.repo}/traffic/popular/referrers`)]);
+      row.views = v.count; row.uviews = v.uniques; row.clones = c.count; row.refs = rf;
+    } catch (e) { row.trafficErr = e.status; }
+  }
+  return row;
+}
+
+function draw() {
+  const tb = document.querySelector("#tbl tbody"); tb.innerHTML = "";
+  const s = [...rows].sort((a, b) => {
+    const x = a[sortK], y = b[sortK];
+    return (typeof x === "string" ? x.localeCompare(y) : ((x ?? -1) - (y ?? -1))) * sortDir;
+  });
+  for (const r of s) {
+    const tr = document.createElement("tr"); tr.className = "main";
+    tr.innerHTML = `<td class="appname">${r.icon ? `<img src="${r.icon}" alt="">` : ""}${r.name}${r.err ? ` <span class="bad muted">(${r.err})</span>` : ""}</td>
+      <td><b>${fmt(r.total)}</b></td><td>${r.latestTag ? fmt(r.latest) + ` <span class="muted">${r.latestTag}</span>` : "–"}</td>
+      <td>${fmt(r.win)}</td><td>${fmt(r.mac)}</td><td>${fmt(r.other)}</td>
+      <td class="tok-only">${fmt(r.views)}</td><td class="tok-only">${fmt(r.uviews)}</td><td class="tok-only">${fmt(r.clones)}</td><td>${fmt(r.stars)}</td>`;
+    tr.onclick = () => { open.has(r.repo) ? open.delete(r.repo) : open.add(r.repo); draw(); };
+    tb.append(tr);
+    if (open.has(r.repo)) for (const rel of r.rels) {
+      const st = document.createElement("tr"); st.className = "sub";
+      st.innerHTML = `<td>${rel.tag} <span class="muted">${rel.date}</span></td><td>${fmt(rel.n)}</td>
+        <td colspan="8" style="text-align:left;white-space:normal">${rel.files.map(([n, d]) => `${n}: <b>${d}</b>`).join(" · ") || "no files"}</td>`;
+      tb.append(st);
+    }
+  }
+  const sum = k => rows.reduce((t, r) => t + (r[k] || 0), 0);
+  $("totals").innerHTML = `<div><b>${fmt(sum("total"))}</b><span>installer downloads, all apps</span></div>
+    <div><b>${fmt(sum("win"))}</b><span>Windows</span></div><div><b>${fmt(sum("mac"))}</b><span>Mac</span></div>` +
+    (token ? `<div><b>${fmt(sum("uviews"))}</b><span>repo visitors, 14 days</span></div><div><b>${fmt(sum("clones"))}</b><span>clones, 14 days</span></div>` : "");
+  // referrers merged over all repos
+  const ref = {};
+  rows.forEach(r => (r.refs || []).forEach(x => { const o = ref[x.referrer] ||= { c: 0, u: 0 }; o.c += x.count; o.u += x.uniques; }));
+  const rk = Object.entries(ref).sort((a, b) => b[1].c - a[1].c);
+  $("refs").hidden = !rk.length;
+  document.querySelector("#reftbl tbody").innerHTML = rk.map(([k, o]) => `<tr><td>${k}</td><td>${o.c}</td><td>${o.u}</td></tr>`).join("");
+  document.querySelectorAll(".tok-only").forEach(e => e.title = token ? "" : "Needs a GitHub token in the key file");
+}
+
+async function load() {
+  $("msg").textContent = "Loading…";
+  let P = await (await fetch("projects.json", { cache: "no-cache" })).json();
+  P = Array.isArray(P) ? P : (P.projects || []);
+  P = P.filter(p => p.repo).map(p => ({ name: p.name, repo: p.repo, icon: p.logo ? "assets/" + p.logo : "" }));
+  rows = await Promise.all(P.map(loadApp));
+  draw();
+  const terr = rows.filter(r => r.trafficErr).length;
+  const rl = rows.some(r => /403/.test(r.err));
+  $("msg").innerHTML = (rl ? `<span class="bad">GitHub's limit for visitors without a token was reached (60 requests per hour). Sign in, or try again later.</span> ` : "")
+    + (terr ? `<span class="bad">Views and clones could not be read for ${terr} repos: the token may have expired or needs “Administration: Read-only” on all repositories (make a new key file at admin.html#setup).</span>` : "")
+    + (!token ? "No token in the key file: views and clones are not shown. " : "")
+    + (!rl && !terr ? `Updated ${new Date().toLocaleTimeString()}.` : "");
+}
+
+function show(which) { $("lock").hidden = which !== "lock"; $("setup").hidden = which !== "setup"; $("view").hidden = which !== "view"; }
+async function start() {
+  const K = await getKeyFile();
+  if (!K || location.hash === "#setup") { show("setup"); return; }
+  const saved = localStorage.getItem(KEY) || sessionStorage.getItem(KEY);
+  if (saved) { try { token = (await unlock(saved, K)).token || ""; show("view"); load(); return; } catch (e) { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); } }
+  show("lock"); $("pw").focus();
+  $("open").onclick = async () => {
+    const pw = $("pw").value;
+    try { token = (await unlock(pw, K)).token || ""; }
+    catch (e) { $("lockmsg").innerHTML = '<span class="bad">Wrong password.</span>'; return; }
+    ($("remember").checked ? localStorage : sessionStorage).setItem(KEY, pw);
+    $("pw").value = ""; $("lockmsg").textContent = ""; show("view"); load();
+  };
+  $("pw").onkeydown = e => { if (e.key === "Enter") $("open").click(); };
+}
+$("mkkey").onclick = async () => {
+  const a = $("newpw").value, b = $("newpw2").value;
+  if (a.length < 8) { alertBox("Use at least 8 characters."); return; }
+  if (a !== b) { alertBox("The two passwords are not the same."); return; }
+  const K = await makeKeyFile(a, $("newtok").value.trim());
+  const url = URL.createObjectURL(new Blob([JSON.stringify(K, null, 1)], { type: "application/json" }));
+  const l = document.createElement("a"); l.href = url; l.download = "admin-key.json"; l.click();
+  alertBox("Downloaded admin-key.json. Put it in the website's assets folder and push; then open admin.html.", true);
+};
+function alertBox(t, ok) { let m = $("setupmsg"); if (!m) { m = document.createElement("p"); m.id = "setupmsg"; $("setup").append(m); }
+  m.className = ok ? "ok" : "bad"; m.textContent = t; }
+$("lockbtn").onclick = () => { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); token = ""; rows = []; location.hash = ""; location.reload(); };
+$("refresh").onclick = load;
+document.querySelectorAll("#tbl th").forEach(th => th.onclick = () => {
+  const k = th.dataset.k; sortDir = (sortK === k) ? -sortDir : (k === "name" ? 1 : -1); sortK = k; draw();
+});
+start();
+</script>
+</body>
+</html>

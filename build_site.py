@@ -123,6 +123,7 @@ def build_index(P):
 <footer>
   <span>Source code, manuals and older versions on <a href="https://github.com/{OWNER}">GitHub · {OWNER}</a></span>
   <a href="playground.html">Earlier web exercises</a>
+  <a href="admin.html" title="Download and visitor numbers (password)">Admin</a>
 </footer>
 </div>
 <script src="assets/site.js"></script>
