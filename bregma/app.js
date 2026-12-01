@@ -19,11 +19,15 @@
   var current = { coronal: null, sagittal: null };
   var loupe = null;            // {plane, col, row} while dragging
 
+  var saved = [];              // the saved site list, persisted locally
+
   var el = {};
   ["coronal", "sagittal", "apSlider", "mlSlider", "apLabel", "mlLabel",
    "hereName", "readout", "track", "bl", "bregmaAp", "bregmaDv", "scaleMlDv",
    "searchBtn", "searchPane", "searchInput", "searchResults", "searchClose",
-   "flipBtn", "atlasNote"].forEach(function (id) {
+   "flipBtn", "atlasNote", "siteLabel", "saveBtn", "savedList", "savedCount",
+   "copyBtn", "csvBtn", "clearBtn", "saveNote", "shareBtn", "shareAllBtn", "goAp", "goApRef", "goMl",
+   "goMlSide", "goDv", "goDvRef", "goBtn", "goNote"].forEach(function (id) {
     el[id] = document.getElementById(id);
   });
 
@@ -389,6 +393,223 @@
     refresh();
   }
 
+  /* ------------------------------------------------------ saved sites -- */
+
+  function describeHere() {
+    var cor = current.coronal;
+    var surf = cor ? surfaceDvUm(cor) : null;
+    return frame.describe(um("ap", state.ap), um("dv", state.dv),
+                          um("ml", state.ml), surf);
+  }
+
+  function structureHere() {
+    var cor = current.coronal;
+    if (!cor) return "";
+    return nameOf(cor.indices[state.dv * cor.w + state.ml]).acronym;
+  }
+
+  function renderSaved() {
+    el.savedCount.textContent = saved.length;
+    if (!saved.length) {
+      el.savedList.innerHTML =
+        '<li class="empty"><span class="what"><small>nothing saved yet</small>' +
+        "</span></li>";
+      return;
+    }
+    el.savedList.innerHTML = saved.map(function (s, i) {
+      var dv = s.dv_surface_mm == null ? "n/a" : s.dv_surface_mm.toFixed(2);
+      return '<li><span class="what" data-go="' + i + '">' +
+        "<b>" + escapeHtml(s.label) + "</b><small>AP " + s.ap_bregma_mm.toFixed(2) +
+        " · λ " + s.ap_lambda_mm.toFixed(2) + " · ML " + s.ml_mm.toFixed(2) + " " +
+        s.ml_side + " · DV " + dv + " · B-L " + s.bregma_lambda_mm +
+        '</small></span><button class="drop" data-drop="' + i +
+        '" aria-label="Remove">×</button></li>';
+    }).join("");
+
+    el.savedList.querySelectorAll("[data-go]").forEach(function (node) {
+      node.addEventListener("click", function () {
+        var s = saved[+node.dataset.go];
+        state.ap = s.ap; state.dv = s.dv; state.ml = s.ml;
+        refresh();
+      });
+    });
+    el.savedList.querySelectorAll("[data-drop]").forEach(function (node) {
+      node.addEventListener("click", function () {
+        saved.splice(+node.dataset.drop, 1);
+        persist();
+      });
+    });
+  }
+
+  function escapeHtml(text) {
+    return String(text).replace(/[&<>"]/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch];
+    });
+  }
+
+  function persist() {
+    var ok = Sites.save(window.localStorage, saved);
+    el.saveNote.textContent = ok
+      ? "Kept in this browser. Export the CSV for anything you need to keep."
+      : "This browser will not store the list (private mode?) - export the CSV.";
+    renderSaved();
+  }
+
+  function download(name, text, type) {
+    var blob = new Blob([text], { type: type });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  /** Hand text (and a CSV file where the platform allows it) to the OS
+   *  share sheet, falling back to the clipboard on desktop browsers. */
+  function shareOut(title, text, file) {
+    if (navigator.share) {
+      var payload = { title: title, text: text };
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        payload.files = [file];
+      }
+      navigator.share(payload).then(function () {
+        el.saveNote.textContent = "Shared.";
+      }, function (err) {
+        if (err && err.name === "AbortError") return;   // the user dismissed it
+        copyOut(text);
+      });
+      return;
+    }
+    copyOut(text);
+  }
+
+  function copyOut(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        el.saveNote.textContent = "Copied to the clipboard.";
+      }, function () { download("sites.txt", text, "text/plain"); });
+    } else {
+      download("sites.txt", text, "text/plain");
+    }
+  }
+
+  function currentSite() {
+    return Sites.makeSite({
+      label: el.siteLabel.value,
+      structure: selected || structureHere(),
+      ap: state.ap, dv: state.dv, ml: state.ml,
+      described: describeHere(),
+      blMeasuredMm: frame.blMeasuredMm,
+    });
+  }
+
+  function wireSaving() {
+    el.saveBtn.addEventListener("click", function () {
+      if (!current.coronal) return;
+      saved.push(currentSite());
+      el.siteLabel.value = "";
+      persist();
+    });
+
+    el.shareBtn.addEventListener("click", function () {
+      if (!current.coronal) return;
+      var site = currentSite();
+      var link = Sites.shareLink(window.location.href, site);
+      shareOut("Bregma - " + site.label,
+               Sites.toText([site]) + "\n" + link);
+    });
+
+    el.shareAllBtn.addEventListener("click", function () {
+      if (!saved.length) return;
+      var csv = Sites.toCSV(saved);
+      var file = null;
+      try {
+        file = new File([csv], "injection_sites.csv", { type: "text/csv" });
+      } catch (e) {
+        file = null;                       // older browsers have no File ctor
+      }
+      shareOut("Bregma - " + saved.length + " sites", Sites.toText(saved), file);
+    });
+
+    el.copyBtn.addEventListener("click", function () {
+      if (!saved.length) return;
+      var text = Sites.toText(saved);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          el.saveNote.textContent = "Copied " + saved.length + " site(s).";
+        }, function () { download("sites.txt", text, "text/plain"); });
+      } else {
+        download("sites.txt", text, "text/plain");
+      }
+    });
+
+    el.csvBtn.addEventListener("click", function () {
+      if (!saved.length) return;
+      download("injection_sites.csv", Sites.toCSV(saved), "text/csv");
+    });
+
+    el.clearBtn.addEventListener("click", function () {
+      if (!saved.length) return;
+      if (!window.confirm("Remove all " + saved.length + " saved sites?")) return;
+      saved = [];
+      persist();
+    });
+  }
+
+  /* -------------------------------------------------- typed coordinates -- */
+
+  function goToTyped() {
+    var apMm = parseFloat(el.goAp.value);
+    var mlMm = parseFloat(el.goMl.value);
+    var dvMm = parseFloat(el.goDv.value);
+    if (isNaN(apMm) && isNaN(mlMm) && isNaN(dvMm)) {
+      el.goNote.textContent = "Type at least one coordinate.";
+      return;
+    }
+
+    if (!isNaN(apMm)) {
+      var fromBregma = el.goApRef.value === "lambda"
+        ? apMm - frame.blMeasuredMm
+        : apMm;
+      state.ap = Math.round(frame.apUmFromBregmaMm(fromBregma) / meta.resolution_um.ap);
+    }
+    if (!isNaN(mlMm)) {
+      state.ml = Math.round(
+        frame.mlUmFromMm(mlMm, el.goMlSide.value) / meta.resolution_um.ml
+      );
+    }
+    clampState();
+
+    /* depth from the dura needs the surface above the new column, so the
+       coronal slice has to be in hand before dv can be resolved */
+    refresh(["coronal"]).then(function () {
+      if (!isNaN(dvMm)) {
+        var dvUm;
+        if (el.goDvRef.value === "dura") {
+          var surf = surfaceDvUm(current.coronal);
+          if (surf == null) {
+            el.goNote.textContent =
+              "That AP and ML is outside the brain, so there is no dura to measure from.";
+            return;
+          }
+          dvUm = frame.dvUmFromSurfaceMm(dvMm, surf);
+        } else {
+          dvUm = frame.dvUmFromBregmaMm(dvMm);
+        }
+        state.dv = Math.round(dvUm / meta.resolution_um.dv);
+      }
+      clampState();
+      return refresh().then(function () {
+        var here = structureHere();
+        el.goNote.textContent = here && here !== "-"
+          ? "Landed in " + here + "."
+          : "That point is outside the brain.";
+      });
+    });
+  }
+
   /* ------------------------------------------------------------- boot -- */
 
   function boot() {
@@ -419,13 +640,33 @@
           m.atlas + " · " + m.shape.ap + "×" + m.shape.dv + "×" + m.shape.ml +
           " voxels at " + m.resolution_um.ap + " µm";
 
-        state.ap = Math.round(m.shape.ap * 0.62);
-        state.dv = Math.round(m.shape.dv * 0.35);
-        state.ml = Math.round(m.shape.ml * 0.62);
+        var params = new URLSearchParams(window.location.search);
+        var shared = Sites.fromQuery(function (k) { return params.get(k); });
+        if (shared) {
+          state.ap = shared.ap; state.dv = shared.dv; state.ml = shared.ml;
+          if (shared.bregma_lambda_mm) {
+            frame.blMeasuredMm = shared.bregma_lambda_mm;
+            el.bl.value = shared.bregma_lambda_mm;
+          }
+          if (shared.label) el.siteLabel.value = shared.label;
+        } else {
+          state.ap = Math.round(m.shape.ap * 0.62);
+          state.dv = Math.round(m.shape.dv * 0.35);
+          state.ml = Math.round(m.shape.ml * 0.62);
+        }
 
         wirePointer("coronal");
         wirePointer("sagittal");
         wireControls();
+        wireSaving();
+        el.goBtn.addEventListener("click", goToTyped);
+        [el.goAp, el.goMl, el.goDv].forEach(function (input) {
+          input.addEventListener("keydown", function (ev) {
+            if (ev.key === "Enter") goToTyped();
+          });
+        });
+        saved = Sites.load(window.localStorage);
+        renderSaved();
         runSearch("");
         return refresh();
       })

@@ -29,6 +29,17 @@
     <input id="apSlider" type="range" min="0" max="1" value="0" aria-label="AP slice">
   </section>
 
+  <div class="nudge">
+    <span>Nudge</span>
+    <button data-nudge="ap:-1">AP-</button>
+    <button data-nudge="ap:1">AP+</button>
+    <button data-nudge="ml:-1">ML-</button>
+    <button data-nudge="ml:1">ML+</button>
+    <button data-nudge="dv:-1">DV-</button>
+    <button data-nudge="dv:1">DV+</button>
+    <button id="flipBtn">Flip side</button>
+  </div>
+
   <section class="view">
     <div class="viewhead">
       <span>Sagittal</span>
@@ -41,17 +52,6 @@
   <section class="panel">
     <div id="hereName" class="here">Loading the atlas…</div>
 
-    <div class="nudge">
-      <span>Nudge</span>
-      <button data-nudge="ap:-1">AP-</button>
-      <button data-nudge="ap:1">AP+</button>
-      <button data-nudge="ml:-1">ML-</button>
-      <button data-nudge="ml:1">ML+</button>
-      <button data-nudge="dv:-1">DV-</button>
-      <button data-nudge="dv:1">DV+</button>
-      <button id="flipBtn">Flip side</button>
-    </div>
-
     <dl id="readout" class="readout"></dl>
 
     <label class="bl">
@@ -59,6 +59,44 @@
       <input id="bl" type="number" step="0.01" min="2.5" max="6" value="4.21" inputmode="decimal">
       <span>mm</span>
     </label>
+
+    <details id="gotoBox">
+      <summary>Go to coordinates</summary>
+      <div class="goto">
+        <label><span>AP</span>
+          <input id="goAp" type="number" step="0.05" inputmode="decimal" placeholder="-3.40">
+          <select id="goApRef"><option value="bregma">from bregma</option>
+            <option value="lambda">from lambda</option></select></label>
+        <label><span>ML</span>
+          <input id="goMl" type="number" step="0.05" min="0" inputmode="decimal" placeholder="2.00">
+          <select id="goMlSide"><option value="right">right</option>
+            <option value="left">left</option></select></label>
+        <label><span>DV</span>
+          <input id="goDv" type="number" step="0.05" inputmode="decimal" placeholder="-1.75">
+          <select id="goDvRef"><option value="dura">from dura</option>
+            <option value="bregma">from bregma</option></select></label>
+        <button id="goBtn">Go</button>
+      </div>
+      <p class="note" id="goNote"></p>
+    </details>
+
+    <div class="savebar">
+      <input id="siteLabel" type="text" placeholder="label, e.g. m14 left" autocomplete="off">
+      <button id="saveBtn">Save</button>
+      <button id="shareBtn">Share</button>
+    </div>
+
+    <details id="savedBox" open>
+      <summary>Saved sites (<span id="savedCount">0</span>)</summary>
+      <ul id="savedList" class="saved"></ul>
+      <div class="savedactions">
+        <button id="shareAllBtn">Share all</button>
+        <button id="copyBtn">Copy all</button>
+        <button id="csvBtn">Export CSV</button>
+        <button id="clearBtn" class="ghost">Clear all</button>
+      </div>
+      <p class="note" id="saveNote"></p>
+    </details>
 
     <details>
       <summary>Track from the dura</summary>
@@ -93,6 +131,7 @@
 </div>
 
 <script src="coords.js"></script>
+<script src="sites.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

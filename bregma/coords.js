@@ -76,6 +76,11 @@
     return this.midlineMlUm + (signed * 1000) / this.lateralScale();
   };
 
+  /** Inverse of dvFromSurface: where a depth below the dura lands. */
+  Frame.prototype.dvUmFromSurfaceMm = function (dvMm, surfaceDvUm) {
+    return surfaceDvUm - (dvMm * 1000) / this.lateralScale();
+  };
+
   Frame.prototype.dvUmFromBregmaMm = function (dvMm) {
     return this.bregmaDvUm - (dvMm * 1000) / this.lateralScale();
   };

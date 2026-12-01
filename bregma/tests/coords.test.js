@@ -153,3 +153,20 @@ test("track stops at the target row", () => {
 });
 
 console.log(`${passed} passed`);
+
+test("a depth typed in from the dura round trips", () => {
+  const f = frame();
+  const surface = 640;
+  for (const dv of [-0.5, -1.75, -3.0]) {
+    const um = f.dvUmFromSurfaceMm(dv, surface);
+    near(f.dvFromSurface(um, surface), dv, 1e-9);
+  }
+});
+
+test("typed depth respects the ml/dv scaling switch", () => {
+  const f = frame({ blMeasuredMm: 4.6, scaleMlDv: true });
+  const um = f.dvUmFromSurfaceMm(-2.0, 500);
+  near(f.dvFromSurface(um, 500), -2.0, 1e-9);
+});
+
+console.log(`${passed} passed (including coordinate entry)`);
