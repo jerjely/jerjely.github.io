@@ -160,3 +160,26 @@ test("a link with a voxel but no skull measurement still opens", () => {
 });
 
 console.log(`${passed} passed (including sharing)`);
+
+test("a link shared from a local test server points at the published site", () => {
+  const s = site();
+  for (const local of [
+    "http://localhost:8000/", "http://127.0.0.1:8000/bregma/",
+    "http://localhost:8000/?ap=1", "file:///C:/GITHUB/jerjely.github.io/bregma/",
+  ]) {
+    assert.ok(S.shareLink(local, s).startsWith(S.PUBLIC_BASE),
+      `${local} -> ${S.shareLink(local, s)}`);
+  }
+});
+
+test("a link shared from the real site keeps its own address", () => {
+  const link = S.shareLink("https://jerjely.github.io/bregma/", site());
+  assert.ok(link.startsWith("https://jerjely.github.io/bregma/?"));
+});
+
+test("a host merely containing 'localhost' is not treated as local", () => {
+  const link = S.shareLink("https://localhost.example.com/bregma/", site());
+  assert.ok(link.startsWith("https://localhost.example.com/bregma/?"), link);
+});
+
+console.log(`${passed} passed (including local-server links)`);

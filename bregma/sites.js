@@ -117,8 +117,18 @@
     };
   }
 
+  /* The published address, used when the page is being served locally: a
+     localhost link is useless to whoever receives it. */
+  var PUBLIC_BASE = "https://jerjely.github.io/bregma/";
+
+  function isLocal(base) {
+    return /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0)(:|\/|$)/
+      .test(base) || base.indexOf("file://") === 0;
+  }
+
   function shareLink(base, site) {
-    return base.replace(/[?#].*$/, "") + "?" + toQuery(site);
+    var root = isLocal(base) ? PUBLIC_BASE : base.replace(/[?#].*$/, "");
+    return root + "?" + toQuery(site);
   }
 
   return {
@@ -133,5 +143,6 @@
     toQuery: toQuery,
     fromQuery: fromQuery,
     shareLink: shareLink,
+    PUBLIC_BASE: PUBLIC_BASE,
   };
 });

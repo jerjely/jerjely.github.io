@@ -36,6 +36,7 @@ BLOCK = """
         <li>AP from bregma or lambda, depth from the dura</li>
         <li>Scaled to the measured bregma&ndash;lambda</li>
       </ul>
+      <p class="doc-links"><a class="btn" href="bregma/">Open Bregma in the browser</a></p>
       <div class="dl" data-dl></div>
       <div class="meta" data-meta>
         <a class="more" href="apps/bregma.html">More about Bregma →</a>
@@ -45,10 +46,27 @@ BLOCK = """
 """
 
 
+CARD_RE = re.compile(
+    r'\n?[ \t]*<article\b[^>]*data-repo="Bregma"[^>]*>.*?</article>',
+    re.S,
+)
+
+
 def insert(html: str) -> tuple[str, str]:
-    """Return the new html and a message, or raise ValueError."""
+    """Return the new html and a message, or raise ValueError.
+
+    If a Bregma card is already present it is replaced in place, so the
+    script can be re-run after the card changes without restoring a backup.
+    """
     if 'data-repo="Bregma"' in html:
-        raise ValueError("the Bregma card is already in this file; nothing to do")
+        if not CARD_RE.search(html):
+            raise ValueError(
+                "a Bregma card is here but could not be matched for replacing; "
+                "edit index.html by hand"
+            )
+        new = CARD_RE.sub("\n" + BLOCK.split("<article", 1)[1].join(
+            ["  <article", ""]).rstrip(), html, count=1)
+        return new, "existing card updated in place"
 
     match = re.search(r'<main\b[^>]*class="[^"]*projects[^"]*"[^>]*>', html)
     if not match:
