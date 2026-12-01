@@ -1,7 +1,7 @@
 /* Shell files are fetched from the network first, so a push reaches the phone
  * on the next load; slices are cache-first, because a given slice never
  * changes and should keep working when the wifi does not. */
-const SHELL = "bregma-shell-v3";
+const SHELL = "bregma-shell-v4";
 const DATA = "bregma-data-v1";
 const SHELL_FILES = [
   "./", "index.html", "style.css", "app.js", "coords.js", "sites.js",

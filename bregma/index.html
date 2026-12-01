@@ -20,10 +20,11 @@
 </header>
 
 <main>
-  <section class="view">
+  <section class="view" id="coronalView">
     <div class="viewhead">
       <span>Coronal</span>
       <span id="apLabel" class="mono">-</span>
+      <button class="zoomreset" data-reset="coronal" title="Reset zoom">⤢</button>
     </div>
     <canvas id="coronal" aria-label="Coronal slice"></canvas>
     <input id="apSlider" type="range" min="0" max="1" value="0" aria-label="AP slice">
@@ -40,10 +41,11 @@
     <button id="flipBtn">Flip side</button>
   </div>
 
-  <section class="view">
+  <section class="view" id="sagittalView">
     <div class="viewhead">
       <span>Sagittal</span>
       <span id="mlLabel" class="mono">-</span>
+      <button class="zoomreset" data-reset="sagittal" title="Reset zoom">⤢</button>
     </div>
     <canvas id="sagittal" aria-label="Sagittal slice"></canvas>
     <input id="mlSlider" type="range" min="0" max="1" value="0" aria-label="ML slice">
@@ -52,33 +54,26 @@
   <section class="panel">
     <div id="hereName" class="here">Loading the atlas…</div>
 
-    <dl id="readout" class="readout"></dl>
+    <dl class="readout">
+      <dt>AP from bregma</dt>
+      <dd><input id="fApB" type="number" step="0.05" inputmode="decimal"><i>mm</i></dd>
+      <dt>AP from lambda</dt>
+      <dd><input id="fApL" type="number" step="0.05" inputmode="decimal"><i>mm</i></dd>
+      <dt>ML from midline</dt>
+      <dd><input id="fMl" type="number" step="0.05" min="0" inputmode="decimal"><select id="fMlSide"><option value="right">right</option><option value="left">left</option></select></dd>
+      <dt>DV from dura</dt>
+      <dd><input id="fDvS" type="number" step="0.05" inputmode="decimal"><i>mm</i></dd>
+      <dt>DV from bregma</dt>
+      <dd><input id="fDvB" type="number" step="0.05" inputmode="decimal"><i>mm</i></dd>
+      <dt>AP scale</dt>
+      <dd><span id="fScale" class="plain">1.000</span></dd>
+    </dl>
 
     <label class="bl">
       <span>Bregma&ndash;lambda measured</span>
       <input id="bl" type="number" step="0.01" min="2.5" max="6" value="4.21" inputmode="decimal">
       <span>mm</span>
     </label>
-
-    <details id="gotoBox">
-      <summary>Go to coordinates</summary>
-      <div class="goto">
-        <label><span>AP</span>
-          <input id="goAp" type="number" step="0.05" inputmode="decimal" placeholder="-3.40">
-          <select id="goApRef"><option value="bregma">from bregma</option>
-            <option value="lambda">from lambda</option></select></label>
-        <label><span>ML</span>
-          <input id="goMl" type="number" step="0.05" min="0" inputmode="decimal" placeholder="2.00">
-          <select id="goMlSide"><option value="right">right</option>
-            <option value="left">left</option></select></label>
-        <label><span>DV</span>
-          <input id="goDv" type="number" step="0.05" inputmode="decimal" placeholder="-1.75">
-          <select id="goDvRef"><option value="dura">from dura</option>
-            <option value="bregma">from bregma</option></select></label>
-        <button id="goBtn">Go</button>
-      </div>
-      <p class="note" id="goNote"></p>
-    </details>
 
     <div class="savebar">
       <input id="siteLabel" type="text" placeholder="label, e.g. m14 left" autocomplete="off">

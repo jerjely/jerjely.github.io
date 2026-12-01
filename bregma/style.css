@@ -37,12 +37,24 @@ button {
 button:active { background: #2c3d45; }
 button.ghost { background: transparent; }
 
-/* one column at every width: the views stack so the nudge row sits between
-   them, within thumb reach of both */
+/* phones: one column, so the nudge row sits between the two views and is
+   within thumb reach of both */
 main { display: grid; gap: 12px; padding: 12px; max-width: 620px; margin: 0 auto; }
 
+/* desktop: the two views side by side, nudge spanning underneath them */
+@media (min-width: 900px) and (pointer: fine) {
+  main { max-width: 1180px; grid-template-columns: 1fr 1fr; align-items: start; }
+  #coronalView  { grid-column: 1; grid-row: 1; }
+  #sagittalView { grid-column: 2; grid-row: 1; }
+  .nudge        { grid-column: 1 / -1; grid-row: 2; }
+  .panel        { grid-column: 1 / -1; grid-row: 3; }
+}
+
 .view { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 10px; }
-.viewhead { display: flex; justify-content: space-between; color: var(--dim); font-size: 13px; padding: 0 2px 8px; }
+.viewhead { display: flex; align-items: center; gap: 8px; color: var(--dim);
+  font-size: 13px; padding: 0 2px 8px; }
+.viewhead .mono { margin-left: auto; }
+.zoomreset { padding: 2px 8px; font-size: 13px; line-height: 1.4; background: transparent; }
 canvas { width: 100%; display: block; border-radius: 8px; background: #0c1215; touch-action: none; }
 input[type=range] { width: 100%; margin-top: 10px; accent-color: var(--accent); }
 
@@ -56,8 +68,22 @@ input[type=range] { width: 100%; margin-top: 10px; accent-color: var(--accent); 
 
 .readout { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 4px 0 14px; }
 .readout dt { color: var(--dim); font-size: 13px; }
-.readout dd { margin: 0; font-variant-numeric: tabular-nums; font-family: ui-monospace, Menlo, monospace; }
-.readout dd.key { color: var(--mark); font-weight: 600; }
+.readout { align-items: center; }
+.readout dd { margin: 0; display: flex; align-items: center; gap: 6px; }
+.readout dd i { color: var(--dim); font-style: normal; font-size: 12px; }
+.readout dd input {
+  width: 6.2em; font: inherit; color: var(--mark); font-weight: 600;
+  font-variant-numeric: tabular-nums; font-family: ui-monospace, Menlo, monospace;
+  background: #0f1619; border: 1px solid var(--line);
+  border-radius: 8px; padding: 6px 8px;
+}
+.readout dd input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.readout dd select {
+  font: inherit; font-size: 13px; color: var(--text); background: #0f1619;
+  border: 1px solid var(--line); border-radius: 8px; padding: 6px 4px;
+}
+.readout .plain { color: var(--dim); font-variant-numeric: tabular-nums;
+  font-family: ui-monospace, Menlo, monospace; }
 
 .bl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 12px 0; border-top: 1px solid var(--line); }
 .bl span { color: var(--dim); font-size: 13px; }
@@ -118,3 +144,6 @@ summary { cursor: pointer; color: var(--dim); font-size: 14px; }
   border: 1px solid var(--line); border-radius: 9px; padding: 8px 6px; }
 #goBtn { justify-self: start; background: var(--accent); color: #06201c;
   border-color: var(--accent); font-weight: 600; }
+
+.hint { color: var(--dim); font-size: 12px; text-align: center;
+  margin: -4px 0 0; padding: 0 8px; line-height: 1.45; }

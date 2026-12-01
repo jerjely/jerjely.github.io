@@ -17,7 +17,10 @@
   var state = { ap: 0, dv: 0, ml: 0 };
   var slices = new Map();      // "plane:index" -> Promise<slice>
   var current = { coronal: null, sagittal: null };
-  var loupe = null;            // {plane, col, row} while dragging
+  var views = {                // pan and zoom, per plane, in canvas pixels
+    coronal: { zoom: 1, ox: 0, oy: 0 },
+    sagittal: { zoom: 1, ox: 0, oy: 0 },
+  };
 
   var saved = [];              // the saved site list, persisted locally
 
@@ -26,8 +29,8 @@
    "hereName", "readout", "track", "bl", "bregmaAp", "bregmaDv", "scaleMlDv",
    "searchBtn", "searchPane", "searchInput", "searchResults", "searchClose",
    "flipBtn", "atlasNote", "siteLabel", "saveBtn", "savedList", "savedCount",
-   "copyBtn", "csvBtn", "clearBtn", "saveNote", "shareBtn", "shareAllBtn", "goAp", "goApRef", "goMl",
-   "goMlSide", "goDv", "goDvRef", "goBtn", "goNote"].forEach(function (id) {
+   "copyBtn", "csvBtn", "clearBtn", "saveNote", "shareBtn", "shareAllBtn",
+   "fApB", "fApL", "fMl", "fMlSide", "fDvS", "fDvB", "fScale"].forEach(function (id) {
     el[id] = document.getElementById(id);
   });
 
@@ -126,6 +129,44 @@
 
   /* --------------------------------------------------------- drawing -- */
 
+  /** Scale at which a slice exactly fills the canvas width. */
+  function baseScale(slice, canvas) {
+    return canvas.width / slice.w;
+  }
+
+  /** Keep the image covering the canvas: no empty gutters when zoomed in. */
+  function clampPan(plane, slice, canvas) {
+    var v = views[plane];
+    var s = baseScale(slice, canvas) * v.zoom;
+    var w = slice.w * s, h = slice.h * s;
+    v.ox = w <= canvas.width ? (canvas.width - w) / 2
+      : Math.min(0, Math.max(canvas.width - w, v.ox));
+    v.oy = h <= canvas.height ? (canvas.height - h) / 2
+      : Math.min(0, Math.max(canvas.height - h, v.oy));
+  }
+
+  function zoomAt(plane, canvasX, canvasY, factor) {
+    var slice = current[plane];
+    var canvas = el[plane];
+    if (!slice) return;
+    var v = views[plane];
+    var base = baseScale(slice, canvas);
+    var before = base * v.zoom;
+    var u = (canvasX - v.ox) / before;      // the voxel under the pointer
+    var w = (canvasY - v.oy) / before;
+
+    v.zoom = Math.max(1, Math.min(14, v.zoom * factor));
+    var after = base * v.zoom;
+    v.ox = canvasX - u * after;             // keep that voxel under it
+    v.oy = canvasY - w * after;
+    draw(plane);
+  }
+
+  function resetZoom(plane) {
+    views[plane] = { zoom: 1, ox: 0, oy: 0 };
+    draw(plane);
+  }
+
   function draw(plane) {
     var slice = current[plane];
     var canvas = el[plane];
@@ -141,16 +182,19 @@
     canvas.style.height = cssH + "px";
 
     var ctx = canvas.getContext("2d");
-    var s = canvas.width / slice.w;
+    var v = views[plane];
+    clampPan(plane, slice, canvas);
+    var s = baseScale(slice, canvas) * v.zoom;
+
     ctx.imageSmoothingEnabled = false;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(slice.pic, 0, 0, canvas.width, canvas.height);
+    ctx.drawImage(slice.pic, v.ox, v.oy, slice.w * s, slice.h * s);
 
     var tint = tintFor(slice);
-    if (tint) ctx.drawImage(tint, 0, 0, canvas.width, canvas.height);
+    if (tint) ctx.drawImage(tint, v.ox, v.oy, slice.w * s, slice.h * s);
 
     var m = markerFor(plane);
-    var x = (m[0] + 0.5) * s, y = (m[1] + 0.5) * s;
+    var x = v.ox + (m[0] + 0.5) * s, y = v.oy + (m[1] + 0.5) * s;
 
     ctx.strokeStyle = "rgba(255,122,89,.45)";
     ctx.lineWidth = Math.max(1, dpr);
@@ -166,40 +210,7 @@
     ctx.lineWidth = Math.max(1, dpr);
     ctx.beginPath(); ctx.arc(x, y, 7 * dpr, 0, Math.PI * 2); ctx.stroke();
 
-    if (loupe && loupe.plane === plane) drawLoupe(ctx, slice, canvas, dpr);
-  }
 
-  /* A magnified inset, because a fingertip covers a lot of voxels. */
-  function drawLoupe(ctx, slice, canvas, dpr) {
-    var R = 11;                              // voxels either side
-    var size = Math.min(canvas.width * 0.42, 190 * dpr);
-    var pad = 8 * dpr;
-    var m = markerFor(loupe.plane);
-    var left = (m[0] + 0.5) * (canvas.width / slice.w) > canvas.width / 2;
-    var x0 = left ? pad : canvas.width - size - pad;
-    var y0 = pad;
-
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(x0, y0, size, size);
-    ctx.clip();
-    ctx.fillStyle = "#0c1215";
-    ctx.fillRect(x0, y0, size, size);
-    ctx.imageSmoothingEnabled = false;
-    var span = R * 2 + 1;
-    ctx.drawImage(slice.pic, m[0] - R, m[1] - R, span, span, x0, y0, size, size);
-    var tint = tintFor(slice);
-    if (tint) ctx.drawImage(tint, m[0] - R, m[1] - R, span, span, x0, y0, size, size);
-
-    var px = size / span;
-    ctx.strokeStyle = "#ff4646";
-    ctx.lineWidth = Math.max(1.5, dpr);
-    ctx.strokeRect(x0 + R * px, y0 + R * px, px, px);
-    ctx.restore();
-
-    ctx.strokeStyle = "rgba(255,255,255,.35)";
-    ctx.lineWidth = dpr;
-    ctx.strokeRect(x0, y0, size, size);
   }
 
   /* -------------------------------------------------------- readout -- */
@@ -221,17 +232,13 @@
     var surf = surfaceDvUm(cor);
     var d = frame.describe(um("ap", state.ap), um("dv", state.dv), um("ml", state.ml), surf);
 
-    var rows = [
-      ["AP from bregma", fmt(d.apBregmaMm), true],
-      ["AP from lambda", fmt(d.apLambdaMm), true],
-      ["ML from midline", d.mlMm.toFixed(2) + " mm " + d.mlSide, true],
-      ["DV from dura", d.dvSurfaceMm == null ? "n/a" : fmt(d.dvSurfaceMm), true],
-      ["DV from bregma", fmt(d.dvBregmaMm), false],
-      ["AP scale", d.scale.toFixed(3), false],
-    ];
-    el.readout.innerHTML = rows.map(function (r) {
-      return "<dt>" + r[0] + "</dt><dd" + (r[2] ? ' class="key"' : "") + ">" + r[1] + "</dd>";
-    }).join("");
+    setNum(el.fApB, d.apBregmaMm);
+    setNum(el.fApL, d.apLambdaMm);
+    setNum(el.fMl, d.mlMm);
+    if (document.activeElement !== el.fMlSide) el.fMlSide.value = d.mlSide;
+    setNum(el.fDvS, d.dvSurfaceMm);
+    setNum(el.fDvB, d.dvBregmaMm);
+    el.fScale.textContent = d.scale.toFixed(3);
 
     var track = Coords.trackDown(cor.indices, cor.w, cor.h, state.ml, state.dv);
     el.track.innerHTML = track.filter(function (t) { return t.index !== 0; })
@@ -246,6 +253,64 @@
   }
 
   function fmt(mm) { return (mm >= 0 ? "+" : "") + mm.toFixed(2) + " mm"; }
+
+  /** Write a value into a field, unless it is the one being typed in. */
+  function setNum(input, value) {
+    if (document.activeElement === input) return;
+    input.value = value == null ? "" : value.toFixed(2);
+  }
+
+  /* Typing in a readout field moves the marker there. Each field is one
+     way of naming the same voxel, so the rest follow on the next refresh. */
+  function wireFields() {
+    function onCommit(input, handler) {
+      input.addEventListener("change", handler);
+      input.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter") { input.blur(); handler(); }
+      });
+    }
+    var res = function () { return meta.resolution_um; };
+
+    onCommit(el.fApB, function () {
+      var v = parseFloat(el.fApB.value);
+      if (isNaN(v)) return;
+      state.ap = Math.round(frame.apUmFromBregmaMm(v) / res().ap);
+      refresh();
+    });
+    onCommit(el.fApL, function () {
+      var v = parseFloat(el.fApL.value);
+      if (isNaN(v)) return;
+      state.ap = Math.round(
+        frame.apUmFromBregmaMm(v - frame.blMeasuredMm) / res().ap
+      );
+      refresh();
+    });
+    onCommit(el.fMl, function () { applyMl(); });
+    el.fMlSide.addEventListener("change", function () { applyMl(); });
+    onCommit(el.fDvS, function () {
+      var v = parseFloat(el.fDvS.value);
+      if (isNaN(v) || !current.coronal) return;
+      var surf = surfaceDvUm(current.coronal);
+      if (surf == null) return;             // no dura above this column
+      state.dv = Math.round(frame.dvUmFromSurfaceMm(v, surf) / res().dv);
+      refresh();
+    });
+    onCommit(el.fDvB, function () {
+      var v = parseFloat(el.fDvB.value);
+      if (isNaN(v)) return;
+      state.dv = Math.round(frame.dvUmFromBregmaMm(v) / res().dv);
+      refresh();
+    });
+  }
+
+  function applyMl() {
+    var v = parseFloat(el.fMl.value);
+    if (isNaN(v)) return;
+    state.ml = Math.round(
+      frame.mlUmFromMm(Math.abs(v), el.fMlSide.value) / meta.resolution_um.ml
+    );
+    refresh();
+  }
 
   /* ---------------------------------------------------------- update -- */
 
@@ -272,44 +337,135 @@
     var slice = current[plane];
     if (!slice) return null;
     var r = canvas.getBoundingClientRect();
-    var s = r.width / slice.w;
-    var col = Math.floor((ev.clientX - r.left) / s);
-    var row = Math.floor((ev.clientY - r.top) / s);
+    var dpr = canvas.width / r.width;
+    var v = views[plane];
+    var s = baseScale(slice, canvas) * v.zoom;
+    var col = Math.floor(((ev.clientX - r.left) * dpr - v.ox) / s);
+    var row = Math.floor(((ev.clientY - r.top) * dpr - v.oy) / s);
     if (col < 0 || row < 0 || col >= slice.w || row >= slice.h) return null;
     return [col, row];
   }
 
   function wirePointer(plane) {
     var canvas = el[plane];
-    var dragging = false;
+    var pointers = new Map();     // live contacts, by pointerId
+    var pinch = null;             // {dist, x, y} while two fingers are down
+    var moved = false;
+    var lastTap = { t: 0, x: 0, y: 0 };
 
-    function apply(ev) {
-      var v = voxelAt(plane, ev);
-      if (!v) return;
-      setFromPlane(plane, v[0], v[1]);
-      loupe = { plane: plane };
-      // the other plane's slice index may have changed
+    function toCanvas(ev) {
+      var r = canvas.getBoundingClientRect();
+      var dpr = canvas.width / r.width;
+      return { x: (ev.clientX - r.left) * dpr, y: (ev.clientY - r.top) * dpr, dpr: dpr };
+    }
+
+    function place(ev) {
+      var vox = voxelAt(plane, ev);
+      if (!vox) return;
+      setFromPlane(plane, vox[0], vox[1]);
       refresh();
     }
 
+    function spread() {
+      var pts = Array.from(pointers.values());
+      var dx = pts[0].x - pts[1].x, dy = pts[0].y - pts[1].y;
+      return {
+        dist: Math.hypot(dx, dy) || 1,
+        x: (pts[0].x + pts[1].x) / 2,
+        y: (pts[0].y + pts[1].y) / 2,
+      };
+    }
+
     canvas.addEventListener("pointerdown", function (ev) {
-      dragging = true;
       canvas.setPointerCapture(ev.pointerId);
-      apply(ev);
+      pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+      moved = false;
+      if (pointers.size === 2) pinch = spread();
       ev.preventDefault();
     });
+
     canvas.addEventListener("pointermove", function (ev) {
-      if (!dragging) return;
-      apply(ev);
+      if (!pointers.has(ev.pointerId)) {
+        if (ev.pointerType === "mouse") hoverReport(plane, ev);
+        return;
+      }
+      var prev = pointers.get(ev.pointerId);
+      var dx = ev.clientX - prev.x, dy = ev.clientY - prev.y;
+      pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+      if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
+
+      if (pointers.size >= 2) {
+        /* two fingers: zoom about the midpoint, and carry the view with it */
+        var now = spread();
+        if (pinch) {
+          var r = canvas.getBoundingClientRect();
+          var dpr = canvas.width / r.width;
+          views[plane].ox += (now.x - pinch.x) * dpr;
+          views[plane].oy += (now.y - pinch.y) * dpr;
+          zoomAt(plane, (now.x - r.left) * dpr, (now.y - r.top) * dpr,
+                 now.dist / pinch.dist);
+        }
+        pinch = now;
+      } else {
+        /* one finger, or the mouse: pan */
+        var c = toCanvas(ev);
+        views[plane].ox += dx * c.dpr;
+        views[plane].oy += dy * c.dpr;
+        draw(plane);
+        if (ev.pointerType === "mouse") hoverReport(plane, ev);
+      }
       ev.preventDefault();
     });
+
     ["pointerup", "pointercancel"].forEach(function (name) {
-      canvas.addEventListener(name, function () {
-        dragging = false;
-        loupe = null;
+      canvas.addEventListener(name, function (ev) {
+        pointers.delete(ev.pointerId);
+        if (pointers.size < 2) pinch = null;
+        if (pointers.size > 0 || moved) { draw(plane); return; }
+
+        if (ev.pointerType === "mouse") {
+          place(ev);                       // a plain click places the marker
+        } else {
+          /* a finger needs two taps, so that panning never moves the site */
+          var t = Date.now();
+          var near = Math.hypot(ev.clientX - lastTap.x, ev.clientY - lastTap.y) < 35;
+          if (t - lastTap.t < 350 && near) {
+            place(ev);
+            lastTap.t = 0;
+          } else {
+            lastTap = { t: t, x: ev.clientX, y: ev.clientY };
+          }
+        }
         draw(plane);
       });
     });
+
+    canvas.addEventListener("wheel", function (ev) {
+      var c = toCanvas(ev);
+      zoomAt(plane, c.x, c.y, Math.exp(-ev.deltaY * 0.0015));
+      ev.preventDefault();
+    }, { passive: false });
+
+    /* a mouse double click resets; on touch, use the button in the header */
+    canvas.addEventListener("dblclick", function (ev) {
+      resetZoom(plane);
+      ev.preventDefault();
+    });
+
+    canvas.addEventListener("pointerleave", function () {
+      if (!pointers.size) refreshReadout();
+    });
+  }
+
+  /* Naming what is under the cursor, without moving the marker. */
+  function hoverReport(plane, ev) {
+    var vox = voxelAt(plane, ev);
+    var slice = current[plane];
+    if (!vox || !slice) return;
+    var hit = nameOf(slice.indices[vox[1] * slice.w + vox[0]]);
+    el.hereName.textContent = hit.acronym === "-"
+      ? "outside the brain"
+      : hit.acronym + " — " + hit.name;
   }
 
   function wireControls() {
@@ -347,6 +503,10 @@
     });
     el.scaleMlDv.addEventListener("change", function () {
       frame.scaleMlDv = el.scaleMlDv.checked; refreshReadout();
+    });
+
+    document.querySelectorAll("[data-reset]").forEach(function (b) {
+      b.addEventListener("click", function () { resetZoom(b.dataset.reset); });
     });
 
     window.addEventListener("resize", function () {
@@ -558,58 +718,6 @@
     });
   }
 
-  /* -------------------------------------------------- typed coordinates -- */
-
-  function goToTyped() {
-    var apMm = parseFloat(el.goAp.value);
-    var mlMm = parseFloat(el.goMl.value);
-    var dvMm = parseFloat(el.goDv.value);
-    if (isNaN(apMm) && isNaN(mlMm) && isNaN(dvMm)) {
-      el.goNote.textContent = "Type at least one coordinate.";
-      return;
-    }
-
-    if (!isNaN(apMm)) {
-      var fromBregma = el.goApRef.value === "lambda"
-        ? apMm - frame.blMeasuredMm
-        : apMm;
-      state.ap = Math.round(frame.apUmFromBregmaMm(fromBregma) / meta.resolution_um.ap);
-    }
-    if (!isNaN(mlMm)) {
-      state.ml = Math.round(
-        frame.mlUmFromMm(mlMm, el.goMlSide.value) / meta.resolution_um.ml
-      );
-    }
-    clampState();
-
-    /* depth from the dura needs the surface above the new column, so the
-       coronal slice has to be in hand before dv can be resolved */
-    refresh(["coronal"]).then(function () {
-      if (!isNaN(dvMm)) {
-        var dvUm;
-        if (el.goDvRef.value === "dura") {
-          var surf = surfaceDvUm(current.coronal);
-          if (surf == null) {
-            el.goNote.textContent =
-              "That AP and ML is outside the brain, so there is no dura to measure from.";
-            return;
-          }
-          dvUm = frame.dvUmFromSurfaceMm(dvMm, surf);
-        } else {
-          dvUm = frame.dvUmFromBregmaMm(dvMm);
-        }
-        state.dv = Math.round(dvUm / meta.resolution_um.dv);
-      }
-      clampState();
-      return refresh().then(function () {
-        var here = structureHere();
-        el.goNote.textContent = here && here !== "-"
-          ? "Landed in " + here + "."
-          : "That point is outside the brain.";
-      });
-    });
-  }
-
   /* ------------------------------------------------------------- boot -- */
 
   function boot() {
@@ -658,13 +766,8 @@
         wirePointer("coronal");
         wirePointer("sagittal");
         wireControls();
+        wireFields();
         wireSaving();
-        el.goBtn.addEventListener("click", goToTyped);
-        [el.goAp, el.goMl, el.goDv].forEach(function (input) {
-          input.addEventListener("keydown", function (ev) {
-            if (ev.key === "Enter") goToTyped();
-          });
-        });
         saved = Sites.load(window.localStorage);
         renderSaved();
         runSearch("");
