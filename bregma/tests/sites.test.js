@@ -183,3 +183,18 @@ test("a host merely containing 'localhost' is not treated as local", () => {
 });
 
 console.log(`${passed} passed (including local-server links)`);
+
+test("the structure travels in the link so the receiver sees it highlighted", () => {
+  const link = S.shareLink("https://jerjely.github.io/bregma/", site());
+  const params = new URLSearchParams(link.split("?")[1]);
+  assert.strictEqual(S.fromQuery((k) => params.get(k)).structure, "SUB");
+});
+
+test("a link from before the structure was carried still opens", () => {
+  const params = new URLSearchParams("ap=400&dv=80&ml=280&bl=4.2");
+  const back = S.fromQuery((k) => params.get(k));
+  assert.strictEqual(back.structure, "");
+  assert.strictEqual(back.ap, 400);
+});
+
+console.log(`${passed} passed (including carried structure)`);

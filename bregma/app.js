@@ -544,10 +544,24 @@
     });
   }
 
+  /** Tint a structure wherever it appears, by acronym. */
+  function highlight(acronym) {
+    if (!acronym) return false;
+    var hit = null;
+    for (var i = 0; i < structures.length; i++) {
+      if (structures[i].acronym === acronym) { hit = structures[i]; break; }
+    }
+    if (!hit) return false;
+    selected = hit.acronym;
+    members = new Set(hit.members || []);
+    slices.forEach(function (p) {
+      p.then(function (sl) { sl.tint = null; sl.tintFor = null; });
+    });
+    return true;
+  }
+
   function choose(s) {
-    selected = s.acronym;
-    members = new Set(s.members || []);
-    slices.forEach(function (p) { p.then(function (sl) { sl.tint = null; sl.tintFor = null; }); });
+    highlight(s.acronym);
     state.ap = s.ap; state.dv = s.dv; state.ml = s.ml;
     openSearch(false);
     refresh();
@@ -589,6 +603,7 @@
     el.savedList.querySelectorAll("[data-go]").forEach(function (node) {
       node.addEventListener("click", function () {
         var s = saved[+node.dataset.go];
+        highlight(s.structure || s.label);
         state.ap = s.ap; state.dv = s.dv; state.ml = s.ml;
         refresh();
       });
@@ -757,6 +772,7 @@
             el.bl.value = shared.bregma_lambda_mm;
           }
           if (shared.label) el.siteLabel.value = shared.label;
+          highlight(shared.structure);
         } else {
           state.ap = Math.round(m.shape.ap * 0.62);
           state.dv = Math.round(m.shape.dv * 0.35);

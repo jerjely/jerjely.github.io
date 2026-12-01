@@ -99,6 +99,8 @@
       "ap=" + site.ap, "dv=" + site.dv, "ml=" + site.ml,
       "bl=" + site.bregma_lambda_mm,
     ];
+    /* the structure travels too, so the receiver sees it highlighted */
+    if (site.structure) parts.push("s=" + encodeURIComponent(site.structure));
     if (site.label) parts.push("label=" + encodeURIComponent(site.label));
     return parts.join("&");
   }
@@ -113,6 +115,7 @@
     return {
       ap: ap, dv: dv, ml: ml,
       bregma_lambda_mm: isNaN(bl) ? null : bl,
+      structure: get("s") || "",
       label: get("label") || "",
     };
   }
