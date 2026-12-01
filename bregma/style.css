@@ -8,6 +8,9 @@
   --mark: #ff7a59;
 }
 * { box-sizing: border-box; }
+/* an author `display` rule beats the UA stylesheet's rule for [hidden],
+   so anything using the attribute has to be hidden explicitly */
+[hidden] { display: none !important; }
 html, body { margin: 0; background: var(--bg); color: var(--text); }
 body {
   font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -75,6 +78,8 @@ summary { cursor: pointer; color: var(--dim); font-size: 14px; }
 .searchpane {
   position: fixed; inset: 0; z-index: 20; background: var(--bg);
   display: flex; flex-direction: column;
+  /* see the [hidden] rule above: without it this display wins and the
+     pane covers the app permanently */
   padding-top: env(safe-area-inset-top);
 }
 .searchbar { display: flex; gap: 8px; padding: 12px; border-bottom: 1px solid var(--line); }
