@@ -26,7 +26,7 @@
 
   var el = {};
   ["coronal", "sagittal", "apSlider", "mlSlider", "apLabel", "mlLabel",
-   "hereName", "readout", "track", "bl", "bregmaAp", "bregmaDv", "scaleMlDv",
+   "hereName", "track", "bl", "bregmaAp", "bregmaDv", "scaleMlDv",
    "searchBtn", "searchPane", "searchInput", "searchResults", "searchClose",
    "flipBtn", "atlasNote", "siteLabel", "saveBtn", "savedList", "savedCount",
    "copyBtn", "csvBtn", "clearBtn", "saveNote", "shareBtn", "shareAllBtn",

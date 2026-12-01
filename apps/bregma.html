@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Bregma plans stereotaxic injections on the Allen Mouse Brain Atlas: pick a structure, enter the measured bregma-lambda distance, and read off AP, ML and depth from the dura.">
+<title>Bregma – Gergely Szarka</title>
+<link rel="icon" href="../assets/bregma.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="app-page">
+
+<div class="wrap">
+  <nav class="crumbs">
+    <a href="../index.html">All software</a>
+    <span>Surgery</span>
+  </nav>
+
+  <article class="app" style="--accent:#2bb3a3" data-repo="Bregma">
+    <header class="app-head">
+      <img class="logo big" src="../assets/bregma.png" alt="Bregma logo" width="112" height="112">
+      <div class="app-title">
+        <h1>Bregma</h1>
+        <p class="long">Stereotaxic injection planning on the Allen Mouse Brain Atlas</p>
+      </div>
+    </header>
+
+    <section class="app-body">
+      <p class="desc lead">Search the Allen CCF for any structure, jump to the slice
+        where it is largest, and click the injection site. Bregma reports AP from
+        bregma and from lambda, ML from the midline, and depth from the dura at the
+        burr hole as well as from the surface at bregma &ndash; with every AP value
+        rescaled by the bregma&ndash;lambda distance measured on that animal rather
+        than a textbook figure. Hovering names the structure under the cursor, and
+        the track list shows what a vertical pipette crosses on the way down. Sites
+        collect into a list and export to CSV for the surgery sheet.</p>
+
+      <ul class="facts">
+        <li>Allen Mouse Brain Atlas</li>
+        <li>AP from bregma or lambda, depth from the dura</li>
+        <li>Scaled to the measured bregma&ndash;lambda</li>
+      </ul>
+
+      <div class="dl-box">
+        <h2 class="label">Download</h2>
+        <div class="dl" data-dl></div>
+        <div class="meta" data-meta></div>
+      </div>
+    </section>
+
+    <section class="docs">
+      <h2 class="label">Use it in the browser</h2>
+      <p>Bregma also runs as a web page, so it works on a phone at the rig with
+        nothing to install. It serves the same atlas at full resolution, one slice
+        at a time: pinch to zoom, double-tap to place a site, and share a link that
+        reopens the viewer on exactly that voxel. Add it to the home screen and it
+        keeps working offline for the slices already visited.</p>
+      <p class="doc-links">
+        <a class="btn" href="../bregma/">Open Bregma in the browser</a>
+      </p>
+    </section>
+
+    <section class="docs">
+      <h2 class="label">Documentation</h2>
+      <p>The README on GitHub covers installation, how the bregma position in the
+        atlas is approximated, and why depth should be zeroed on the dura rather
+        than at bregma.</p>
+      <p class="doc-links" data-doc-links>
+        <a class="btn" href="https://github.com/jerjely/Bregma#readme">README</a>
+        <a class="btn" href="https://github.com/jerjely/Bregma">Source code</a>
+      </p>
+    </section>
+  </article>
+
+  <section class="help" aria-labelledby="first-start">
+    <h3 id="first-start">First start</h3>
+    <p>The installers are unsigned. On Windows, SmartScreen may block the first
+      run: choose <em>More info</em> then <em>Run anyway</em>. On macOS, open
+      <em>System Settings → Privacy &amp; Security</em> and allow the app after
+      the first attempt. Download the Apple Silicon build for an M-series Mac and
+      the Intel build otherwise; the Apple menu under <em>About This Mac</em>
+      tells you which you have. On first launch Bregma downloads the Allen atlas,
+      a few hundred megabytes, and that happens once.</p>
+  </section>
+
+  <!-- Paste the <footer> block from any other app page here, so the
+       "Other software" list stays identical across pages. Adding
+       <a href="bregma.html">Bregma</a> to that list on the other pages
+       is worth doing at the same time. -->
+
+</div>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>

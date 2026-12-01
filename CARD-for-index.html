@@ -1,0 +1,38 @@
+<!-- Bregma, first on the page.
+
+     Paste this immediately after the opening <main class="projects" id="projects">
+     tag, BEFORE the existing <h2 class="group">Imaging</h2>, together with the
+     heading below so it keeps the page's grouped structure:
+
+         <h2 class="group">Surgery</h2>
+
+     If you would rather not add a group, drop the heading and leave the card
+     on its own at the top; it then reads as a featured item. In that case
+     change the crumb in apps/bregma.html from "Surgery" to whatever suits.
+
+     data-repo lets site.js fill the download slot from the GitHub releases. -->
+<h2 class="group">Surgery</h2>
+<article class="proj" style="--accent:#2bb3a3" data-repo="Bregma">
+  <a class="logo-link" href="apps/bregma.html" tabindex="-1" aria-hidden="true">
+    <img class="logo" src="assets/bregma.png" alt="">
+  </a>
+  <div class="body">
+    <div class="title">
+      <h2><a href="apps/bregma.html">Bregma</a></h2>
+      <span class="long">Stereotaxic injection planning on the Allen Mouse Brain Atlas</span>
+    </div>
+    <p class="desc">Pick a target structure, enter the bregma&ndash;lambda distance
+      measured on the animal, and read off AP, ML and depth. Hovering names the
+      structure under the cursor, and the track list shows what the pipette
+      crosses on the way down. There is a browser version for use at the rig.</p>
+    <ul class="facts">
+      <li>Allen Mouse Brain Atlas</li>
+      <li>AP from bregma or lambda, depth from the dura</li>
+      <li>Scaled to the measured bregma&ndash;lambda</li>
+    </ul>
+    <div class="dl" data-dl></div>
+    <div class="meta" data-meta>
+      <a class="more" href="apps/bregma.html">More about Bregma →</a>
+    </div>
+  </div>
+</article>
