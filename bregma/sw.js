@@ -1,6 +1,7 @@
-/* Cache the shell eagerly and slices as they are visited, so the viewer keeps
- * working in the animal house when the wifi does not. */
-const SHELL = "bregma-shell-v1";
+/* Shell files are fetched from the network first, so a push reaches the phone
+ * on the next load; slices are cache-first, because a given slice never
+ * changes and should keep working when the wifi does not. */
+const SHELL = "bregma-shell-v2";
 const DATA = "bregma-data-v1";
 const SHELL_FILES = [
   "./", "index.html", "style.css", "app.js", "coords.js",
@@ -8,7 +9,11 @@ const SHELL_FILES = [
 ];
 
 self.addEventListener("install", (ev) => {
-  ev.waitUntil(caches.open(SHELL).then((c) => c.addAll(SHELL_FILES)).then(() => self.skipWaiting()));
+  ev.waitUntil(
+    caches.open(SHELL)
+      .then((c) => c.addAll(SHELL_FILES))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener("activate", (ev) => {
@@ -25,17 +30,30 @@ self.addEventListener("fetch", (ev) => {
   const url = new URL(ev.request.url);
   if (ev.request.method !== "GET" || url.origin !== self.location.origin) return;
 
-  const isData = url.pathname.includes("/data/");
-  ev.respondWith(
-    caches.match(ev.request).then((hit) => {
-      if (hit) return hit;
-      return fetch(ev.request).then((res) => {
+  /* a slice: cache-first, it is immutable */
+  if (url.pathname.includes("/data/")) {
+    ev.respondWith(
+      caches.match(ev.request).then((hit) => hit || fetch(ev.request).then((res) => {
         if (res.ok) {
           const copy = res.clone();
-          caches.open(isData ? DATA : SHELL).then((c) => c.put(ev.request, copy));
+          caches.open(DATA).then((c) => c.put(ev.request, copy));
         }
         return res;
-      });
-    })
+      }))
+    );
+    return;
+  }
+
+  /* the app itself: network-first, so updates are picked up */
+  ev.respondWith(
+    fetch(ev.request)
+      .then((res) => {
+        if (res.ok) {
+          const copy = res.clone();
+          caches.open(SHELL).then((c) => c.put(ev.request, copy));
+        }
+        return res;
+      })
+      .catch(() => caches.match(ev.request))
   );
 });
