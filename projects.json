@@ -207,6 +207,23 @@
  },
  {
   "group": "Rigs",
+  "name": "MEARig",
+  "long": "Projector stimuli and delay measurement for the HD-MEA",
+  "repo": "MEARig",
+  "accent": "#ffd166",
+  "logo": "mearig.png",
+  "mono": null,
+  "soon": "Coming soon: installers for Windows and Mac",
+  "desc": "Runs HD-MEA retina recordings from one window: the Approach sequence and Baden battery as blocks you switch on, reorder and save, full-field flashes, Sparse Objects, spots and receptive field mapping sized in µm for the Arena chip, all frame-locked on the projector with a TTL to BrainWave at every change. You move, rotate and focus the stimulus field on the electrodes and centre the stimuli on your best cells from the app. A camera on the chip, a TTL sync square and an IR LED measure the projector's own delay at the retina and add it to the BrainWave TTL times.",
+  "facts": [
+   "Stimuli + TTL to BrainWave",
+   "Field aligned on the chip",
+   "Projector delay at the retina"
+  ],
+  "slug": "mearig"
+ },
+ {
+  "group": "Rigs",
   "name": "LiveRF",
   "long": "Live receptive fields and stimulus search for Neuropixels",
   "repo": "LiveRF",
