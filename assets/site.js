@@ -65,9 +65,27 @@ function render(panel, repo, rel) {
   meta.append(el("a", { href: `https://github.com/${OWNER}/${repo}` }, "Source and manual"));
 }
 
+// Releases come from assets/releases.json, written every 30 minutes by a GitHub Action
+// (.github/workflows/releases.yml). Asking GitHub's API from every visitor's browser runs into its limit of
+// 60 requests an hour per internet address, which a whole university network shares. The API is only
+// asked for an app that the file does not list yet.
+const SCRIPT_BASE = (document.currentScript && document.currentScript.src || "").replace(/[^/]*$/, "");
+const RELEASES = fetch(SCRIPT_BASE + "releases.json", { cache: "no-cache" })
+  .then(r => r.ok ? r.json() : null).catch(() => null);
+
 document.querySelectorAll(".proj, .app").forEach(panel => {
   const repo = panel.dataset.repo;
   render(panel, repo, null);                       // usable at once, before GitHub answers
+  RELEASES.then(list => {
+    if (list && Object.prototype.hasOwnProperty.call(list, repo)) {
+      if (list[repo]) render(panel, repo, list[repo]);
+      return;
+    }
+    fromApi(panel, repo);
+  });
+});
+
+function fromApi(panel, repo) {
   // a release is remembered for 10 minutes, and only once its installers are attached
   // (right after a release is made, GitHub lists it for a minute before the files are uploaded)
   const key = "rel3:" + repo, cached = (() => { try { return JSON.parse(sessionStorage.getItem(key)); } catch (e) { return null; } })();
@@ -85,7 +103,7 @@ document.querySelectorAll(".proj, .app").forEach(panel => {
       render(panel, repo, slim);
     })
     .catch(() => {});
-});
+}
 
 
 // ---- app pages: screenshots taken from the project's README on GitHub ----

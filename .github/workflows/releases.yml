@@ -1,0 +1,38 @@
+name: Update release list
+
+# Writes assets/releases.json (every app's latest release) so the site needs no GitHub API calls per visit.
+on:
+  schedule:
+    - cron: "17,47 * * * *"       # every 30 minutes
+  push:
+    branches: [master]
+    paths-ignore: ["assets/releases.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: releases
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Look up the latest releases
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 tools/update_releases.py
+      - name: Commit if anything changed
+        run: |
+          if git diff --quiet -- assets/releases.json && git ls-files --error-unmatch assets/releases.json >/dev/null 2>&1; then
+            echo "no change"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add assets/releases.json
+          git commit -m "Update release list"
+          git pull --rebase -q origin master
+          git push
