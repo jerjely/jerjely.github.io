@@ -154,3 +154,63 @@ function fromApi(panel, repo) {
     sec.hidden = false;
   }).catch(() => {});
 })();
+
+
+// ---- index: collapsible groups (Surgery, Imaging, ... Rigs) ----
+// Each group heading becomes a row with the app count and small logos; a click opens or closes it.
+// Which groups are open is remembered in this browser. Without JavaScript everything stays visible.
+(function () {
+  const main = document.querySelector("main.projects");
+  if (!main) return;
+  const KEY = "groups-open";
+  let open;
+  try { open = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch (e) { open = new Set(); }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...open])); } catch (e) {} };
+  const groups = [];
+  main.querySelectorAll("h2.group").forEach((h, i) => {
+    const name = h.textContent.trim();
+    const body = el("div", { className: "group-body", id: "group-" + i });
+    let n = h.nextElementSibling;
+    while (n && !(n.matches && n.matches("h2.group"))) { const next = n.nextElementSibling; body.append(n); n = next; }
+    h.after(body);
+    const apps = [...body.querySelectorAll(".proj")];
+    const btn = el("button", { type: "button", className: "group-toggle" });
+    btn.setAttribute("aria-controls", body.id);
+    const thumbs = apps.map(a => {
+      const img = a.querySelector("img.logo");
+      const t = a.querySelector("h2 a");
+      return img ? `<img src="${img.getAttribute("src")}" alt="" title="${t ? t.textContent : ""}">` :
+        `<span class="mono-thumb">${t ? t.textContent.slice(0, 3) : ""}</span>`;
+    }).join("");
+    btn.innerHTML = `<span class="chev" aria-hidden="true"></span><span class="gname">${name}</span>` +
+      `<span class="gcount">${apps.length} ${apps.length === 1 ? "app" : "apps"}</span>` +
+      `<span class="gthumbs" aria-hidden="true">${thumbs}</span>`;
+    h.textContent = "";
+    h.append(btn);
+    const set = (isOpen, remember) => {
+      body.hidden = !isOpen;
+      btn.setAttribute("aria-expanded", String(isOpen));
+      h.classList.toggle("open", isOpen);
+      if (remember) { isOpen ? open.add(name) : open.delete(name); save(); }
+    };
+    btn.addEventListener("click", () => set(body.hidden, true));
+    groups.push({ name, set, body });
+    set(open.has(name), false);
+  });
+  // open / close all
+  const bar = el("div", { className: "group-bar" });
+  const all = el("button", { type: "button", className: "group-all" });
+  const label = () => { all.textContent = groups.every(g => !g.body.hidden) ? "Close all" : "Open all"; };
+  all.addEventListener("click", () => {
+    const openAll = groups.some(g => g.body.hidden);
+    groups.forEach(g => g.set(openAll, true));
+    label();
+  });
+  groups.forEach(g => g.body.previousElementSibling.querySelector("button").addEventListener("click", label));
+  label();
+  bar.append(all);
+  main.prepend(bar);
+  // a link to one app (index.html#liverf) opens its group
+  const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (target) { const g = groups.find(x => x.body.contains(target)); if (g) { g.set(true, false); label(); target.scrollIntoView(); } }
+})();
