@@ -207,6 +207,23 @@
  },
  {
   "group": "Rigs",
+  "name": "LiveRF",
+  "long": "Live receptive fields and stimulus search for Neuropixels",
+  "repo": "LiveRF",
+  "accent": "#3cc4e6",
+  "logo": "liverf.png",
+  "mono": null,
+  "soon": "Coming soon: installers for Windows and Mac",
+  "desc": "Maps the receptive field of every Neuropixels channel live while VisRig plays sparse noise, from the Open Ephys spike stream, corrected for eye position. Then it searches each group of cells' preferred stimulus in their receptive fields, at several places of the SC band at once: contrast, temporal frequency, colour, direction, speed and blob size, one at a time. A recorded battery of the preferred stimuli and their opposites goes into the Open Ephys recording, which LiveRF starts and stops itself. A built-in simulator tries it all without a rig.",
+  "facts": [
+   "Live RF maps from Open Ephys",
+   "Adaptive stimulus search",
+   "Runs with VisRig"
+  ],
+  "slug": "liverf"
+ },
+ {
+  "group": "Rigs",
   "name": "SyncCam",
   "long": "Behaviour video synced to Neuropixels",
   "repo": "SyncCam",
