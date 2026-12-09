@@ -44,23 +44,23 @@
  "ChATlas": {
   "assets": [
    {
-    "browser_download_url": "https://github.com/jerjely/ChATlas/releases/download/v1.8.5/ChATlas-1.8.5-MacOSX-arm64.pkg",
-    "name": "ChATlas-1.8.5-MacOSX-arm64.pkg",
-    "size": 615221326
+    "browser_download_url": "https://github.com/jerjely/ChATlas/releases/download/v1.9.0/ChATlas-1.9.0-MacOSX-arm64.pkg",
+    "name": "ChATlas-1.9.0-MacOSX-arm64.pkg",
+    "size": 626952983
    },
    {
-    "browser_download_url": "https://github.com/jerjely/ChATlas/releases/download/v1.8.5/ChATlas-1.8.5-MacOSX-x86_64.pkg",
-    "name": "ChATlas-1.8.5-MacOSX-x86_64.pkg",
-    "size": 621494295
+    "browser_download_url": "https://github.com/jerjely/ChATlas/releases/download/v1.9.0/ChATlas-1.9.0-MacOSX-x86_64.pkg",
+    "name": "ChATlas-1.9.0-MacOSX-x86_64.pkg",
+    "size": 635480205
    },
    {
-    "browser_download_url": "https://github.com/jerjely/ChATlas/releases/download/v1.8.5/ChATlas-1.8.5-Windows-x86_64.exe",
-    "name": "ChATlas-1.8.5-Windows-x86_64.exe",
-    "size": 466886669
+    "browser_download_url": "https://github.com/jerjely/ChATlas/releases/download/v1.9.0/ChATlas-1.9.0-Windows-x86_64.exe",
+    "name": "ChATlas-1.9.0-Windows-x86_64.exe",
+    "size": 478042436
    }
   ],
-  "published_at": "2026-12-05T11:43:26Z",
-  "tag_name": "v1.8.5"
+  "published_at": "2026-12-09T10:02:26Z",
+  "tag_name": "v1.9.0"
  },
  "FiberView": {
   "assets": [
@@ -270,28 +270,28 @@
  "SyncCam": {
   "assets": [
    {
-    "browser_download_url": "https://github.com/jerjely/SyncCam/releases/download/v4.1.4/SyncCam-4.1.4-Arduino-sketch.zip",
-    "name": "SyncCam-4.1.4-Arduino-sketch.zip",
+    "browser_download_url": "https://github.com/jerjely/SyncCam/releases/download/v4.2.1/SyncCam-4.2.1-Arduino-sketch.zip",
+    "name": "SyncCam-4.2.1-Arduino-sketch.zip",
     "size": 3233
    },
    {
-    "browser_download_url": "https://github.com/jerjely/SyncCam/releases/download/v4.1.4/SyncCam-4.1.4-macOS-AppleSilicon.pkg",
-    "name": "SyncCam-4.1.4-macOS-AppleSilicon.pkg",
-    "size": 62305132
+    "browser_download_url": "https://github.com/jerjely/SyncCam/releases/download/v4.2.1/SyncCam-4.2.1-macOS-AppleSilicon.pkg",
+    "name": "SyncCam-4.2.1-macOS-AppleSilicon.pkg",
+    "size": 62403534
    },
    {
-    "browser_download_url": "https://github.com/jerjely/SyncCam/releases/download/v4.1.4/SyncCam-4.1.4-macOS-Intel.pkg",
-    "name": "SyncCam-4.1.4-macOS-Intel.pkg",
-    "size": 87218215
+    "browser_download_url": "https://github.com/jerjely/SyncCam/releases/download/v4.2.1/SyncCam-4.2.1-macOS-Intel.pkg",
+    "name": "SyncCam-4.2.1-macOS-Intel.pkg",
+    "size": 87344933
    },
    {
-    "browser_download_url": "https://github.com/jerjely/SyncCam/releases/download/v4.1.4/SyncCam-4.1.4-Windows-setup.exe",
-    "name": "SyncCam-4.1.4-Windows-setup.exe",
-    "size": 71011999
+    "browser_download_url": "https://github.com/jerjely/SyncCam/releases/download/v4.2.1/SyncCam-4.2.1-Windows-setup.exe",
+    "name": "SyncCam-4.2.1-Windows-setup.exe",
+    "size": 71071454
    }
   ],
-  "published_at": "2026-11-30T21:23:08Z",
-  "tag_name": "v4.1.4"
+  "published_at": "2026-12-09T11:23:45Z",
+  "tag_name": "v4.2.1"
  },
  "VisRig": {
   "assets": [
