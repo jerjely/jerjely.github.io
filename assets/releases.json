@@ -2,23 +2,23 @@
  "Arborist": {
   "assets": [
    {
-    "browser_download_url": "https://github.com/jerjely/Arborist/releases/download/v1.0.0/Arborist-1.0.0-MacOSX-arm64.pkg",
-    "name": "Arborist-1.0.0-MacOSX-arm64.pkg",
-    "size": 455595567
+    "browser_download_url": "https://github.com/jerjely/Arborist/releases/download/v1.2.0/Arborist-1.2.0-MacOSX-arm64.pkg",
+    "name": "Arborist-1.2.0-MacOSX-arm64.pkg",
+    "size": 458327944
    },
    {
-    "browser_download_url": "https://github.com/jerjely/Arborist/releases/download/v1.0.0/Arborist-1.0.0-MacOSX-x86_64.pkg",
-    "name": "Arborist-1.0.0-MacOSX-x86_64.pkg",
-    "size": 482337742
+    "browser_download_url": "https://github.com/jerjely/Arborist/releases/download/v1.2.0/Arborist-1.2.0-MacOSX-x86_64.pkg",
+    "name": "Arborist-1.2.0-MacOSX-x86_64.pkg",
+    "size": 484688139
    },
    {
-    "browser_download_url": "https://github.com/jerjely/Arborist/releases/download/v1.0.0/Arborist-1.0.0-Windows-x86_64.exe",
-    "name": "Arborist-1.0.0-Windows-x86_64.exe",
-    "size": 647584863
+    "browser_download_url": "https://github.com/jerjely/Arborist/releases/download/v1.2.0/Arborist-1.2.0-Windows-x86_64.exe",
+    "name": "Arborist-1.2.0-Windows-x86_64.exe",
+    "size": 655800163
    }
   ],
-  "published_at": "2026-11-17T11:49:27Z",
-  "tag_name": "v1.0.0"
+  "published_at": "2026-12-12T14:25:52Z",
+  "tag_name": "v1.2.0"
  },
  "Bregma": {
   "assets": [
@@ -44,23 +44,23 @@
  "ChATlas": {
   "assets": [
    {
-    "browser_download_url": "https://github.com/jerjely/ChATlas/releases/download/v1.9.0/ChATlas-1.9.0-MacOSX-arm64.pkg",
-    "name": "ChATlas-1.9.0-MacOSX-arm64.pkg",
-    "size": 626952983
+    "browser_download_url": "https://github.com/jerjely/ChATlas/releases/download/v1.11.1/ChATlas-1.11.1-MacOSX-arm64.pkg",
+    "name": "ChATlas-1.11.1-MacOSX-arm64.pkg",
+    "size": 627167121
    },
    {
-    "browser_download_url": "https://github.com/jerjely/ChATlas/releases/download/v1.9.0/ChATlas-1.9.0-MacOSX-x86_64.pkg",
-    "name": "ChATlas-1.9.0-MacOSX-x86_64.pkg",
-    "size": 635480205
+    "browser_download_url": "https://github.com/jerjely/ChATlas/releases/download/v1.11.1/ChATlas-1.11.1-MacOSX-x86_64.pkg",
+    "name": "ChATlas-1.11.1-MacOSX-x86_64.pkg",
+    "size": 635832975
    },
    {
-    "browser_download_url": "https://github.com/jerjely/ChATlas/releases/download/v1.9.0/ChATlas-1.9.0-Windows-x86_64.exe",
-    "name": "ChATlas-1.9.0-Windows-x86_64.exe",
-    "size": 478042436
+    "browser_download_url": "https://github.com/jerjely/ChATlas/releases/download/v1.11.1/ChATlas-1.11.1-Windows-x86_64.exe",
+    "name": "ChATlas-1.11.1-Windows-x86_64.exe",
+    "size": 477979317
    }
   ],
-  "published_at": "2026-12-09T10:02:26Z",
-  "tag_name": "v1.9.0"
+  "published_at": "2026-12-12T14:14:23Z",
+  "tag_name": "v1.11.1"
  },
  "FiberView": {
   "assets": [
@@ -270,28 +270,28 @@
  "SyncCam": {
   "assets": [
    {
-    "browser_download_url": "https://github.com/jerjely/SyncCam/releases/download/v4.2.1/SyncCam-4.2.1-Arduino-sketch.zip",
-    "name": "SyncCam-4.2.1-Arduino-sketch.zip",
+    "browser_download_url": "https://github.com/jerjely/SyncCam/releases/download/v4.3.1/SyncCam-4.3.1-Arduino-sketch.zip",
+    "name": "SyncCam-4.3.1-Arduino-sketch.zip",
     "size": 3233
    },
    {
-    "browser_download_url": "https://github.com/jerjely/SyncCam/releases/download/v4.2.1/SyncCam-4.2.1-macOS-AppleSilicon.pkg",
-    "name": "SyncCam-4.2.1-macOS-AppleSilicon.pkg",
-    "size": 62403534
+    "browser_download_url": "https://github.com/jerjely/SyncCam/releases/download/v4.3.1/SyncCam-4.3.1-macOS-AppleSilicon.pkg",
+    "name": "SyncCam-4.3.1-macOS-AppleSilicon.pkg",
+    "size": 62432886
    },
    {
-    "browser_download_url": "https://github.com/jerjely/SyncCam/releases/download/v4.2.1/SyncCam-4.2.1-macOS-Intel.pkg",
-    "name": "SyncCam-4.2.1-macOS-Intel.pkg",
-    "size": 87344933
+    "browser_download_url": "https://github.com/jerjely/SyncCam/releases/download/v4.3.1/SyncCam-4.3.1-macOS-Intel.pkg",
+    "name": "SyncCam-4.3.1-macOS-Intel.pkg",
+    "size": 87363702
    },
    {
-    "browser_download_url": "https://github.com/jerjely/SyncCam/releases/download/v4.2.1/SyncCam-4.2.1-Windows-setup.exe",
-    "name": "SyncCam-4.2.1-Windows-setup.exe",
-    "size": 71071454
+    "browser_download_url": "https://github.com/jerjely/SyncCam/releases/download/v4.3.1/SyncCam-4.3.1-Windows-setup.exe",
+    "name": "SyncCam-4.3.1-Windows-setup.exe",
+    "size": 71092325
    }
   ],
-  "published_at": "2026-12-09T11:23:45Z",
-  "tag_name": "v4.2.1"
+  "published_at": "2026-12-12T14:22:19Z",
+  "tag_name": "v4.3.1"
  },
  "VisRig": {
   "assets": [
