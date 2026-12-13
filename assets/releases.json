@@ -44,23 +44,23 @@
  "ChATlas": {
   "assets": [
    {
-    "browser_download_url": "https://github.com/jerjely/ChATlas/releases/download/v1.11.1/ChATlas-1.11.1-MacOSX-arm64.pkg",
-    "name": "ChATlas-1.11.1-MacOSX-arm64.pkg",
-    "size": 627167121
+    "browser_download_url": "https://github.com/jerjely/ChATlas/releases/download/v1.12.2/ChATlas-1.12.2-MacOSX-arm64.pkg",
+    "name": "ChATlas-1.12.2-MacOSX-arm64.pkg",
+    "size": 627187360
    },
    {
-    "browser_download_url": "https://github.com/jerjely/ChATlas/releases/download/v1.11.1/ChATlas-1.11.1-MacOSX-x86_64.pkg",
-    "name": "ChATlas-1.11.1-MacOSX-x86_64.pkg",
-    "size": 635832975
+    "browser_download_url": "https://github.com/jerjely/ChATlas/releases/download/v1.12.2/ChATlas-1.12.2-MacOSX-x86_64.pkg",
+    "name": "ChATlas-1.12.2-MacOSX-x86_64.pkg",
+    "size": 635849910
    },
    {
-    "browser_download_url": "https://github.com/jerjely/ChATlas/releases/download/v1.11.1/ChATlas-1.11.1-Windows-x86_64.exe",
-    "name": "ChATlas-1.11.1-Windows-x86_64.exe",
-    "size": 477979317
+    "browser_download_url": "https://github.com/jerjely/ChATlas/releases/download/v1.12.2/ChATlas-1.12.2-Windows-x86_64.exe",
+    "name": "ChATlas-1.12.2-Windows-x86_64.exe",
+    "size": 478181669
    }
   ],
-  "published_at": "2026-12-12T14:14:23Z",
-  "tag_name": "v1.11.1"
+  "published_at": "2026-12-13T15:46:02Z",
+  "tag_name": "v1.12.2"
  },
  "FiberView": {
   "assets": [
@@ -317,23 +317,23 @@
  "Wriggle": {
   "assets": [
    {
-    "browser_download_url": "https://github.com/jerjely/Wriggle/releases/download/v1.7.1/Wriggle-1.7.1-macOS-AppleSilicon.pkg",
-    "name": "Wriggle-1.7.1-macOS-AppleSilicon.pkg",
-    "size": 213062424
+    "browser_download_url": "https://github.com/jerjely/Wriggle/releases/download/v1.8.1/Wriggle-1.8.1-macOS-AppleSilicon.pkg",
+    "name": "Wriggle-1.8.1-macOS-AppleSilicon.pkg",
+    "size": 213241186
    },
    {
-    "browser_download_url": "https://github.com/jerjely/Wriggle/releases/download/v1.7.1/Wriggle-1.7.1-macOS-Intel.pkg",
-    "name": "Wriggle-1.7.1-macOS-Intel.pkg",
-    "size": 338821941
+    "browser_download_url": "https://github.com/jerjely/Wriggle/releases/download/v1.8.1/Wriggle-1.8.1-macOS-Intel.pkg",
+    "name": "Wriggle-1.8.1-macOS-Intel.pkg",
+    "size": 338992255
    },
    {
-    "browser_download_url": "https://github.com/jerjely/Wriggle/releases/download/v1.7.1/Wriggle-1.7.1-Windows-setup.exe",
-    "name": "Wriggle-1.7.1-Windows-setup.exe",
-    "size": 195401186
+    "browser_download_url": "https://github.com/jerjely/Wriggle/releases/download/v1.8.1/Wriggle-1.8.1-Windows-setup.exe",
+    "name": "Wriggle-1.8.1-Windows-setup.exe",
+    "size": 195330184
    }
   ],
-  "published_at": "2026-12-03T12:55:15Z",
-  "tag_name": "v1.7.1"
+  "published_at": "2026-12-13T13:38:16Z",
+  "tag_name": "v1.8.1"
  },
  "mouse-colony": {
   "assets": [
