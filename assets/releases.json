@@ -44,23 +44,23 @@
  "ChATlas": {
   "assets": [
    {
-    "browser_download_url": "https://github.com/jerjely/ChATlas/releases/download/v1.12.2/ChATlas-1.12.2-MacOSX-arm64.pkg",
-    "name": "ChATlas-1.12.2-MacOSX-arm64.pkg",
-    "size": 627187360
+    "browser_download_url": "https://github.com/jerjely/ChATlas/releases/download/v1.13.0/ChATlas-1.13.0-MacOSX-arm64.pkg",
+    "name": "ChATlas-1.13.0-MacOSX-arm64.pkg",
+    "size": 627195873
    },
    {
-    "browser_download_url": "https://github.com/jerjely/ChATlas/releases/download/v1.12.2/ChATlas-1.12.2-MacOSX-x86_64.pkg",
-    "name": "ChATlas-1.12.2-MacOSX-x86_64.pkg",
-    "size": 635849910
+    "browser_download_url": "https://github.com/jerjely/ChATlas/releases/download/v1.13.0/ChATlas-1.13.0-MacOSX-x86_64.pkg",
+    "name": "ChATlas-1.13.0-MacOSX-x86_64.pkg",
+    "size": 635858793
    },
    {
-    "browser_download_url": "https://github.com/jerjely/ChATlas/releases/download/v1.12.2/ChATlas-1.12.2-Windows-x86_64.exe",
-    "name": "ChATlas-1.12.2-Windows-x86_64.exe",
-    "size": 478181669
+    "browser_download_url": "https://github.com/jerjely/ChATlas/releases/download/v1.13.0/ChATlas-1.13.0-Windows-x86_64.exe",
+    "name": "ChATlas-1.13.0-Windows-x86_64.exe",
+    "size": 478293819
    }
   ],
-  "published_at": "2026-12-13T15:46:02Z",
-  "tag_name": "v1.12.2"
+  "published_at": "2026-12-14T07:32:22Z",
+  "tag_name": "v1.13.0"
  },
  "FiberView": {
   "assets": [
@@ -338,22 +338,22 @@
  "mouse-colony": {
   "assets": [
    {
-    "browser_download_url": "https://github.com/jerjely/mouse-colony/releases/download/v2.7.0/MouseColony-2.7.0-Mac-AppleSilicon.pkg",
-    "name": "MouseColony-2.7.0-Mac-AppleSilicon.pkg",
-    "size": 24065053
+    "browser_download_url": "https://github.com/jerjely/mouse-colony/releases/download/v2.8.0/MouseColony-2.8.0-Mac-AppleSilicon.pkg",
+    "name": "MouseColony-2.8.0-Mac-AppleSilicon.pkg",
+    "size": 24067241
    },
    {
-    "browser_download_url": "https://github.com/jerjely/mouse-colony/releases/download/v2.7.0/MouseColony-2.7.0-Mac-Intel.pkg",
-    "name": "MouseColony-2.7.0-Mac-Intel.pkg",
-    "size": 25649945
+    "browser_download_url": "https://github.com/jerjely/mouse-colony/releases/download/v2.8.0/MouseColony-2.8.0-Mac-Intel.pkg",
+    "name": "MouseColony-2.8.0-Mac-Intel.pkg",
+    "size": 25648995
    },
    {
-    "browser_download_url": "https://github.com/jerjely/mouse-colony/releases/download/v2.7.0/MouseColony-2.7.0-Windows-Setup.exe",
-    "name": "MouseColony-2.7.0-Windows-Setup.exe",
-    "size": 22005778
+    "browser_download_url": "https://github.com/jerjely/mouse-colony/releases/download/v2.8.0/MouseColony-2.8.0-Windows-Setup.exe",
+    "name": "MouseColony-2.8.0-Windows-Setup.exe",
+    "size": 22006199
    }
   ],
-  "published_at": "2026-12-12T13:17:34Z",
-  "tag_name": "v2.7.0"
+  "published_at": "2026-12-14T13:43:10Z",
+  "tag_name": "v2.8.0"
  }
 }
