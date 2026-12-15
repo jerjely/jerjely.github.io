@@ -112,23 +112,23 @@
  "LiveRF": {
   "assets": [
    {
-    "browser_download_url": "https://github.com/jerjely/LiveRF/releases/download/v1.1.0/LiveRF-1.1.0-macOS-AppleSilicon.pkg",
-    "name": "LiveRF-1.1.0-macOS-AppleSilicon.pkg",
-    "size": 64409161
+    "browser_download_url": "https://github.com/jerjely/LiveRF/releases/download/v1.1.1/LiveRF-1.1.1-macOS-AppleSilicon.pkg",
+    "name": "LiveRF-1.1.1-macOS-AppleSilicon.pkg",
+    "size": 64445547
    },
    {
-    "browser_download_url": "https://github.com/jerjely/LiveRF/releases/download/v1.1.0/LiveRF-1.1.0-macOS-Intel.pkg",
-    "name": "LiveRF-1.1.0-macOS-Intel.pkg",
-    "size": 71818006
+    "browser_download_url": "https://github.com/jerjely/LiveRF/releases/download/v1.1.1/LiveRF-1.1.1-macOS-Intel.pkg",
+    "name": "LiveRF-1.1.1-macOS-Intel.pkg",
+    "size": 71848580
    },
    {
-    "browser_download_url": "https://github.com/jerjely/LiveRF/releases/download/v1.1.0/LiveRF-1.1.0-Windows-setup.exe",
-    "name": "LiveRF-1.1.0-Windows-setup.exe",
-    "size": 66814423
+    "browser_download_url": "https://github.com/jerjely/LiveRF/releases/download/v1.1.1/LiveRF-1.1.1-Windows-setup.exe",
+    "name": "LiveRF-1.1.1-Windows-setup.exe",
+    "size": 66628738
    }
   ],
-  "published_at": "2026-12-08T08:43:43Z",
-  "tag_name": "v1.1.0"
+  "published_at": "2026-12-15T18:21:14Z",
+  "tag_name": "v1.1.1"
  },
  "MEARig": {
   "assets": [
