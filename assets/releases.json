@@ -338,22 +338,22 @@
  "mouse-colony": {
   "assets": [
    {
-    "browser_download_url": "https://github.com/jerjely/mouse-colony/releases/download/v2.8.2/MouseColony-2.8.2-Mac-AppleSilicon.pkg",
-    "name": "MouseColony-2.8.2-Mac-AppleSilicon.pkg",
-    "size": 24071707
+    "browser_download_url": "https://github.com/jerjely/mouse-colony/releases/download/v2.10.0/MouseColony-2.10.0-Mac-AppleSilicon.pkg",
+    "name": "MouseColony-2.10.0-Mac-AppleSilicon.pkg",
+    "size": 24090976
    },
    {
-    "browser_download_url": "https://github.com/jerjely/mouse-colony/releases/download/v2.8.2/MouseColony-2.8.2-Mac-Intel.pkg",
-    "name": "MouseColony-2.8.2-Mac-Intel.pkg",
-    "size": 25652165
+    "browser_download_url": "https://github.com/jerjely/mouse-colony/releases/download/v2.10.0/MouseColony-2.10.0-Mac-Intel.pkg",
+    "name": "MouseColony-2.10.0-Mac-Intel.pkg",
+    "size": 25669424
    },
    {
-    "browser_download_url": "https://github.com/jerjely/mouse-colony/releases/download/v2.8.2/MouseColony-2.8.2-Windows-Setup.exe",
-    "name": "MouseColony-2.8.2-Windows-Setup.exe",
-    "size": 22007656
+    "browser_download_url": "https://github.com/jerjely/mouse-colony/releases/download/v2.10.0/MouseColony-2.10.0-Windows-Setup.exe",
+    "name": "MouseColony-2.10.0-Windows-Setup.exe",
+    "size": 22022846
    }
   ],
-  "published_at": "2026-12-17T11:48:07Z",
-  "tag_name": "v2.8.2"
+  "published_at": "2026-12-17T19:26:55Z",
+  "tag_name": "v2.10.0"
  }
 }
