@@ -112,23 +112,23 @@
  "LiveRF": {
   "assets": [
    {
-    "browser_download_url": "https://github.com/jerjely/LiveRF/releases/download/v1.1.1/LiveRF-1.1.1-macOS-AppleSilicon.pkg",
-    "name": "LiveRF-1.1.1-macOS-AppleSilicon.pkg",
-    "size": 64445547
+    "browser_download_url": "https://github.com/jerjely/LiveRF/releases/download/v1.2.0/LiveRF-1.2.0-macOS-AppleSilicon.pkg",
+    "name": "LiveRF-1.2.0-macOS-AppleSilicon.pkg",
+    "size": 64457502
    },
    {
-    "browser_download_url": "https://github.com/jerjely/LiveRF/releases/download/v1.1.1/LiveRF-1.1.1-macOS-Intel.pkg",
-    "name": "LiveRF-1.1.1-macOS-Intel.pkg",
-    "size": 71848580
+    "browser_download_url": "https://github.com/jerjely/LiveRF/releases/download/v1.2.0/LiveRF-1.2.0-macOS-Intel.pkg",
+    "name": "LiveRF-1.2.0-macOS-Intel.pkg",
+    "size": 71868388
    },
    {
-    "browser_download_url": "https://github.com/jerjely/LiveRF/releases/download/v1.1.1/LiveRF-1.1.1-Windows-setup.exe",
-    "name": "LiveRF-1.1.1-Windows-setup.exe",
-    "size": 66628738
+    "browser_download_url": "https://github.com/jerjely/LiveRF/releases/download/v1.2.0/LiveRF-1.2.0-Windows-setup.exe",
+    "name": "LiveRF-1.2.0-Windows-setup.exe",
+    "size": 66656364
    }
   ],
-  "published_at": "2026-12-15T18:21:14Z",
-  "tag_name": "v1.1.1"
+  "published_at": "2026-12-17T12:38:31Z",
+  "tag_name": "v1.2.0"
  },
  "MEARig": {
   "assets": [
@@ -296,64 +296,64 @@
  "VisRig": {
   "assets": [
    {
-    "browser_download_url": "https://github.com/jerjely/VisRig/releases/download/v3.0.0/VisRig-3.0.0-macOS-AppleSilicon.pkg",
-    "name": "VisRig-3.0.0-macOS-AppleSilicon.pkg",
-    "size": 74708588
+    "browser_download_url": "https://github.com/jerjely/VisRig/releases/download/v3.1.0/VisRig-3.1.0-macOS-AppleSilicon.pkg",
+    "name": "VisRig-3.1.0-macOS-AppleSilicon.pkg",
+    "size": 74781290
    },
    {
-    "browser_download_url": "https://github.com/jerjely/VisRig/releases/download/v3.0.0/VisRig-3.0.0-macOS-Intel.pkg",
-    "name": "VisRig-3.0.0-macOS-Intel.pkg",
-    "size": 101093053
+    "browser_download_url": "https://github.com/jerjely/VisRig/releases/download/v3.1.0/VisRig-3.1.0-macOS-Intel.pkg",
+    "name": "VisRig-3.1.0-macOS-Intel.pkg",
+    "size": 101152365
    },
    {
-    "browser_download_url": "https://github.com/jerjely/VisRig/releases/download/v3.0.0/VisRig-3.0.0-Windows-setup.exe",
-    "name": "VisRig-3.0.0-Windows-setup.exe",
-    "size": 80703964
+    "browser_download_url": "https://github.com/jerjely/VisRig/releases/download/v3.1.0/VisRig-3.1.0-Windows-setup.exe",
+    "name": "VisRig-3.1.0-Windows-setup.exe",
+    "size": 80537639
    }
   ],
-  "published_at": "2026-12-08T07:28:42Z",
-  "tag_name": "v3.0.0"
+  "published_at": "2026-12-17T12:39:22Z",
+  "tag_name": "v3.1.0"
  },
  "Wriggle": {
   "assets": [
    {
-    "browser_download_url": "https://github.com/jerjely/Wriggle/releases/download/v1.8.1/Wriggle-1.8.1-macOS-AppleSilicon.pkg",
-    "name": "Wriggle-1.8.1-macOS-AppleSilicon.pkg",
-    "size": 213241186
+    "browser_download_url": "https://github.com/jerjely/Wriggle/releases/download/v1.9.0/Wriggle-1.9.0-macOS-AppleSilicon.pkg",
+    "name": "Wriggle-1.9.0-macOS-AppleSilicon.pkg",
+    "size": 213263945
    },
    {
-    "browser_download_url": "https://github.com/jerjely/Wriggle/releases/download/v1.8.1/Wriggle-1.8.1-macOS-Intel.pkg",
-    "name": "Wriggle-1.8.1-macOS-Intel.pkg",
-    "size": 338992255
+    "browser_download_url": "https://github.com/jerjely/Wriggle/releases/download/v1.9.0/Wriggle-1.9.0-macOS-Intel.pkg",
+    "name": "Wriggle-1.9.0-macOS-Intel.pkg",
+    "size": 339010540
    },
    {
-    "browser_download_url": "https://github.com/jerjely/Wriggle/releases/download/v1.8.1/Wriggle-1.8.1-Windows-setup.exe",
-    "name": "Wriggle-1.8.1-Windows-setup.exe",
-    "size": 195330184
+    "browser_download_url": "https://github.com/jerjely/Wriggle/releases/download/v1.9.0/Wriggle-1.9.0-Windows-setup.exe",
+    "name": "Wriggle-1.9.0-Windows-setup.exe",
+    "size": 195362209
    }
   ],
-  "published_at": "2026-12-13T13:38:16Z",
-  "tag_name": "v1.8.1"
+  "published_at": "2026-12-17T12:43:09Z",
+  "tag_name": "v1.9.0"
  },
  "mouse-colony": {
   "assets": [
    {
-    "browser_download_url": "https://github.com/jerjely/mouse-colony/releases/download/v2.8.1/MouseColony-2.8.1-Mac-AppleSilicon.pkg",
-    "name": "MouseColony-2.8.1-Mac-AppleSilicon.pkg",
-    "size": 24070416
+    "browser_download_url": "https://github.com/jerjely/mouse-colony/releases/download/v2.8.2/MouseColony-2.8.2-Mac-AppleSilicon.pkg",
+    "name": "MouseColony-2.8.2-Mac-AppleSilicon.pkg",
+    "size": 24071707
    },
    {
-    "browser_download_url": "https://github.com/jerjely/mouse-colony/releases/download/v2.8.1/MouseColony-2.8.1-Mac-Intel.pkg",
-    "name": "MouseColony-2.8.1-Mac-Intel.pkg",
-    "size": 25651379
+    "browser_download_url": "https://github.com/jerjely/mouse-colony/releases/download/v2.8.2/MouseColony-2.8.2-Mac-Intel.pkg",
+    "name": "MouseColony-2.8.2-Mac-Intel.pkg",
+    "size": 25652165
    },
    {
-    "browser_download_url": "https://github.com/jerjely/mouse-colony/releases/download/v2.8.1/MouseColony-2.8.1-Windows-Setup.exe",
-    "name": "MouseColony-2.8.1-Windows-Setup.exe",
-    "size": 22010847
+    "browser_download_url": "https://github.com/jerjely/mouse-colony/releases/download/v2.8.2/MouseColony-2.8.2-Windows-Setup.exe",
+    "name": "MouseColony-2.8.2-Windows-Setup.exe",
+    "size": 22007656
    }
   ],
-  "published_at": "2026-12-17T11:22:13Z",
-  "tag_name": "v2.8.1"
+  "published_at": "2026-12-17T11:48:07Z",
+  "tag_name": "v2.8.2"
  }
 }
