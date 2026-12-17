@@ -44,23 +44,23 @@
  "ChATlas": {
   "assets": [
    {
-    "browser_download_url": "https://github.com/jerjely/ChATlas/releases/download/v1.13.0/ChATlas-1.13.0-MacOSX-arm64.pkg",
-    "name": "ChATlas-1.13.0-MacOSX-arm64.pkg",
-    "size": 627195873
+    "browser_download_url": "https://github.com/jerjely/ChATlas/releases/download/v1.14.0/ChATlas-1.14.0-MacOSX-arm64.pkg",
+    "name": "ChATlas-1.14.0-MacOSX-arm64.pkg",
+    "size": 627254797
    },
    {
-    "browser_download_url": "https://github.com/jerjely/ChATlas/releases/download/v1.13.0/ChATlas-1.13.0-MacOSX-x86_64.pkg",
-    "name": "ChATlas-1.13.0-MacOSX-x86_64.pkg",
-    "size": 635858793
+    "browser_download_url": "https://github.com/jerjely/ChATlas/releases/download/v1.14.0/ChATlas-1.14.0-MacOSX-x86_64.pkg",
+    "name": "ChATlas-1.14.0-MacOSX-x86_64.pkg",
+    "size": 635894979
    },
    {
-    "browser_download_url": "https://github.com/jerjely/ChATlas/releases/download/v1.13.0/ChATlas-1.13.0-Windows-x86_64.exe",
-    "name": "ChATlas-1.13.0-Windows-x86_64.exe",
-    "size": 478293819
+    "browser_download_url": "https://github.com/jerjely/ChATlas/releases/download/v1.14.0/ChATlas-1.14.0-Windows-x86_64.exe",
+    "name": "ChATlas-1.14.0-Windows-x86_64.exe",
+    "size": 478489446
    }
   ],
-  "published_at": "2026-12-14T07:32:22Z",
-  "tag_name": "v1.13.0"
+  "published_at": "2026-12-17T14:26:34Z",
+  "tag_name": "v1.14.0"
  },
  "FiberView": {
   "assets": [
