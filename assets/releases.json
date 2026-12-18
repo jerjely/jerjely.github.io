@@ -44,23 +44,23 @@
  "ChATlas": {
   "assets": [
    {
-    "browser_download_url": "https://github.com/jerjely/ChATlas/releases/download/v1.14.0/ChATlas-1.14.0-MacOSX-arm64.pkg",
-    "name": "ChATlas-1.14.0-MacOSX-arm64.pkg",
-    "size": 627254797
+    "browser_download_url": "https://github.com/jerjely/ChATlas/releases/download/v1.14.1/ChATlas-1.14.1-MacOSX-arm64.pkg",
+    "name": "ChATlas-1.14.1-MacOSX-arm64.pkg",
+    "size": 627457654
    },
    {
-    "browser_download_url": "https://github.com/jerjely/ChATlas/releases/download/v1.14.0/ChATlas-1.14.0-MacOSX-x86_64.pkg",
-    "name": "ChATlas-1.14.0-MacOSX-x86_64.pkg",
-    "size": 635894979
+    "browser_download_url": "https://github.com/jerjely/ChATlas/releases/download/v1.14.1/ChATlas-1.14.1-MacOSX-x86_64.pkg",
+    "name": "ChATlas-1.14.1-MacOSX-x86_64.pkg",
+    "size": 636078389
    },
    {
-    "browser_download_url": "https://github.com/jerjely/ChATlas/releases/download/v1.14.0/ChATlas-1.14.0-Windows-x86_64.exe",
-    "name": "ChATlas-1.14.0-Windows-x86_64.exe",
-    "size": 478489446
+    "browser_download_url": "https://github.com/jerjely/ChATlas/releases/download/v1.14.1/ChATlas-1.14.1-Windows-x86_64.exe",
+    "name": "ChATlas-1.14.1-Windows-x86_64.exe",
+    "size": 478550487
    }
   ],
-  "published_at": "2026-12-17T14:26:34Z",
-  "tag_name": "v1.14.0"
+  "published_at": "2026-12-18T08:18:41Z",
+  "tag_name": "v1.14.1"
  },
  "FiberView": {
   "assets": [
@@ -112,23 +112,23 @@
  "LiveRF": {
   "assets": [
    {
-    "browser_download_url": "https://github.com/jerjely/LiveRF/releases/download/v1.2.0/LiveRF-1.2.0-macOS-AppleSilicon.pkg",
-    "name": "LiveRF-1.2.0-macOS-AppleSilicon.pkg",
-    "size": 64457502
+    "browser_download_url": "https://github.com/jerjely/LiveRF/releases/download/v1.2.1/LiveRF-1.2.1-macOS-AppleSilicon.pkg",
+    "name": "LiveRF-1.2.1-macOS-AppleSilicon.pkg",
+    "size": 64457997
    },
    {
-    "browser_download_url": "https://github.com/jerjely/LiveRF/releases/download/v1.2.0/LiveRF-1.2.0-macOS-Intel.pkg",
-    "name": "LiveRF-1.2.0-macOS-Intel.pkg",
-    "size": 71868388
+    "browser_download_url": "https://github.com/jerjely/LiveRF/releases/download/v1.2.1/LiveRF-1.2.1-macOS-Intel.pkg",
+    "name": "LiveRF-1.2.1-macOS-Intel.pkg",
+    "size": 71866071
    },
    {
-    "browser_download_url": "https://github.com/jerjely/LiveRF/releases/download/v1.2.0/LiveRF-1.2.0-Windows-setup.exe",
-    "name": "LiveRF-1.2.0-Windows-setup.exe",
-    "size": 66656364
+    "browser_download_url": "https://github.com/jerjely/LiveRF/releases/download/v1.2.1/LiveRF-1.2.1-Windows-setup.exe",
+    "name": "LiveRF-1.2.1-Windows-setup.exe",
+    "size": 66665403
    }
   ],
-  "published_at": "2026-12-17T12:38:31Z",
-  "tag_name": "v1.2.0"
+  "published_at": "2026-12-18T08:35:13Z",
+  "tag_name": "v1.2.1"
  },
  "MEARig": {
   "assets": [
