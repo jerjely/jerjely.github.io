@@ -52,6 +52,11 @@
     "browser_download_url": "https://github.com/jerjely/ChATlas/releases/download/v1.14.19/ChATlas-1.14.19-MacOSX-x86_64.pkg",
     "name": "ChATlas-1.14.19-MacOSX-x86_64.pkg",
     "size": 636221977
+   },
+   {
+    "browser_download_url": "https://github.com/jerjely/ChATlas/releases/download/v1.14.19/ChATlas-1.14.19-Windows-x86_64.exe",
+    "name": "ChATlas-1.14.19-Windows-x86_64.exe",
+    "size": 478620094
    }
   ],
   "published_at": "2026-12-21T07:22:18Z",
