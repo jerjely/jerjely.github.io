@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ninth Hour · Part 2: Threadneedle Street</title>
+<meta name="claude:search" content="The Ninth Hour: a three-part custom campaign for the Chronicles of Crime base game. A blast at a closed Tube station, fake bomb scares in the City and a gold vault robbery, played with the real cards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d1719;--panel:#14232600;--card:#172a2d;--line:#28413f;--ink:#eaf3f0;--mut:#9db5b0;--acc:#6fe3c1;--warn:#ff7a66;--paper:#f3f6f4;--paperInk:#13201f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;letter-spacing:.01em;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:10px;min-height:44px}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.searchbox{border:1px solid currentColor;border-radius:10px;padding:10px 12px}
+@media (max-width:700px){header .clock{order:-1;text-align:start;padding-right:10px;border-right:1px solid var(--line)}header h1{padding-right:56px}}
+#scanFab{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:8;background:var(--acc);color:#062019;border:0;border-radius:999px;padding:14px 22px;font-weight:800;font-size:17px;box-shadow:0 6px 20px #0008}
+body.talking #scanFab{display:none}
+main{padding-bottom:90px}
+#scan{position:fixed;inset:0;z-index:20;background:#050a0bf2;display:none;place-items:center;padding:14px}
+#scan.on{display:grid}
+#scan .sbox{width:min(520px,100%);max-height:100%;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:10px}
+#cam{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#000}
+#cam.off{display:none}
+#scanMsg{margin:0;font-weight:600}
+#scanPick{display:grid;gap:8px}
+#scanPick .grp{font-size:12px;color:var(--mut);margin:6px 0 0;text-transform:uppercase;letter-spacing:.06em}
+#scanPick .row{display:flex;flex-wrap:wrap;gap:6px}
+#scanPick button{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:600}
+#scan .act{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+#scan .act button{border-radius:10px}
+#crime{position:fixed;inset:0;z-index:15;background:#050a0b;display:none;grid-template-rows:auto 1fr auto}
+#crime.on{display:grid}
+#crime .bar{display:flex;align-items:center;gap:10px;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top))}
+#crime .bar b{flex:1;font:700 22px "Barlow Condensed",sans-serif}
+#crime .bar small{display:block;font:500 12px Inter,sans-serif;color:var(--mut)}
+#pano{position:relative;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#panoTrack{position:absolute;inset:0;display:flex;will-change:transform}
+#panoImg{position:relative;height:100%;flex:none}#panoImg img{height:100%;width:100%;display:block;pointer-events:none;user-select:none}
+#panoImg .hs{position:absolute;background:transparent;border:0;padding:0;border-radius:12px;cursor:pointer}
+#panoImg .hs.flash{background:rgba(111,227,193,.2);outline:3px solid #6fe3c1}
+#panoImg .hs.done{outline:2px dashed #6fe3c1cc}
+#panoL,#panoR{position:absolute;top:50%;transform:translateY(-50%);z-index:2;background:#0009;color:#fff;border:0;border-radius:999px;width:44px;height:44px;font-size:22px}
+#panoL{left:8px}#panoR{right:8px}
+#pano .zoom{position:absolute;right:8px;bottom:10px;z-index:2;display:grid;gap:8px}
+.zbtn{background:#000a;color:#fff;border:0;border-radius:12px;width:48px;height:48px;font-size:26px;line-height:1}
+.zbtn:disabled{opacity:.35}
+#panoTrack{transform-origin:0 0}
+#crime .foot{display:flex;gap:8px;justify-content:space-between;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+#crime .foot p{margin:0;color:var(--mut);font-size:13px;align-self:center}
+body.searching #scanFab{display:none}
+#crime .bar b{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#crime .bar small{white-space:normal}
+@media(max-width:500px){#crime .bar .btn{padding:8px 12px;font-size:14px}}
+#crime.hurry #crimeInfo{color:var(--warn);font-weight:700}
+#ask{position:fixed;inset:0;z-index:40;background:#050a0bd9;display:none;place-items:center;padding:16px}#ask.on{display:grid}#ask .abox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;width:min(420px,100%)}#ask p{margin:0 0 14px;font-size:16px}#ask .row{display:flex;gap:10px;justify-content:flex-end}
+#panoImg svg.ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.evfly{position:fixed;inset:0;z-index:45;display:grid;place-content:center;justify-items:center;gap:14px;background:#050a0bd0;cursor:pointer;padding:20px}
+.evfly .btn{min-width:140px}
+.evcard .bignum{font:700 72px "Barlow Condensed",sans-serif;line-height:1}
+.evcard.person{box-shadow:0 18px 40px #000a,inset 0 0 0 4px #fff,inset 0 0 0 6px #6fe3c1}
+.evcard.place{background:#e7dcc4}
+.evcard{width:170px;height:230px;border-radius:14px;background:var(--paper);color:var(--paperInk);display:grid;grid-template-rows:auto 1fr auto auto;justify-items:center;padding:12px;text-align:center;box-shadow:0 18px 40px #000a,inset 0 0 0 4px #fff,inset 0 0 0 6px #c9d3cf;opacity:0}
+.evcard .evtag{font:700 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#4d6461}
+.evcard .evicon{font-size:64px;align-self:center}
+.evcard b{font:700 22px/1.05 "Barlow Condensed",sans-serif}
+.evcard .evcat{font-size:12px;color:#4d6461;margin-top:4px}
+.evsub{margin:0;color:#fff;font-weight:600;opacity:0;text-align:center;max-width:320px;text-shadow:0 1px 3px #000}
+#tabs button.pulse{animation:tabpulse .9s ease-out}
+@keyframes tabpulse{0%{box-shadow:0 0 0 0 #6fe3c1cc}100%{box-shadow:0 0 0 14px #6fe3c100}}
+#undoBar{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:42;display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 16px;box-shadow:0 8px 24px #0009;opacity:0;pointer-events:none;transition:.25s}
+#undoBar.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+#undoBar .btn{padding:8px 14px}
+#solveWin{position:fixed;inset:0;z-index:16;background:#050a0bf2;display:none;place-items:center;padding:16px}
+#solveWin.on{display:grid}
+#solveWin .sbox{width:min(560px,100%);max-height:100%;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px}
+#solveWin h2{margin:0;font:700 30px/1.1 "Barlow Condensed",sans-serif}
+body.solving #scanFab{display:none}
+.newcards{margin:0 0 10px;padding:8px 12px;border-radius:10px;background:#6fe3c122;border:1px solid #6fe3c166;font-weight:600;font-size:14px}
+#talkBox .who{grid-template-columns:64px minmax(0,1fr) auto auto}
+.who .btn{white-space:nowrap}
+@media (max-width:560px){
+ #talkBox .who{display:flex!important;flex-wrap:wrap;align-items:center;gap:10px 12px}
+ .who>.num{flex:0 0 64px}.who>div{flex:1 1 calc(100% - 80px);min-width:0}
+ .who #bTalkScan,.who #bBye{flex:1 1 40%;width:auto;min-width:0;max-width:none;justify-content:center;text-align:center;padding:12px 10px;margin:0}
+}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:#0a1214ee;border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+header .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
+header h1{font-size:26px;flex:1}
+header h1 small{display:block;font:500 12px Inter,sans-serif;color:var(--mut);letter-spacing:0}
+.clock{font:700 28px "Barlow Condensed",sans-serif;color:var(--acc);text-align:end;line-height:1}
+.clock small{display:block;font:500 12px Inter,sans-serif;color:var(--mut)}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 14px;max-width:1100px;margin:0 auto}
+nav button{flex:none;background:transparent;border:1px solid var(--line);padding:6px 14px;font-weight:600;font-size:15px}
+nav button[aria-selected=true]{background:var(--acc);color:#062019;border-color:var(--acc)}
+nav button i{font-style:normal;background:var(--warn);color:#fff;border-radius:9px;font-size:11px;padding:1px 6px;margin-inline-start:6px}
+</style>
+<header>
+ <div class="wrap">
+  <h1>The Ninth Hour · Part 2: Threadneedle Street<small>A custom campaign for the Chronicles of Crime base game · <a href="index.html" style="color:inherit">All parts</a></small></h1>
+  <div class="clock"><span id="clock">07:40</span><small id="here">Scotland Yard</small></div>
+ </div>
+ <nav role="tablist" id="tabs"></nav>
+</header>
+
+<style>
+main{padding-block:16px 60px}
+.scene{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.scene .top{padding:16px;background:linear-gradient(135deg,#1c3a36,#13252a)}
+.badge{display:inline-block;font:700 13px Inter,sans-serif;background:#0a1214;border:1px solid var(--line);color:var(--acc);border-radius:8px;padding:2px 8px;margin-inline-end:8px}
+.scene h2{font-size:clamp(28px,6vw,40px);margin:8px 0 4px}
+.scene p{margin:6px 0;max-width:68ch}
+.scene .body{padding:14px 16px 16px;display:grid;gap:14px}
+.sub{font:600 13px Inter,sans-serif;color:var(--mut);margin:0 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pc{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center;text-align:start;background:#0f1d1f;border:1px solid var(--line);padding:8px}
+.pc .num{width:52px;height:66px;border-radius:8px;background:var(--paper);color:var(--paperInk);display:grid;place-items:center;font:700 22px "Barlow Condensed",sans-serif;box-shadow:inset 0 0 0 3px #d6e2de}
+.pc b{display:block;line-height:1.2}
+.pc span{display:block;font-size:13px;color:var(--mut);line-height:1.25}
+.loc{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:start;background:#0f1d1f;border:1px solid var(--line);padding:8px 10px}
+.loc .l{width:44px;height:44px;border-radius:8px;background:#0a1214;border:1px solid var(--acc);color:var(--acc);display:grid;place-items:center;font:700 20px "Barlow Condensed",sans-serif}
+.loc em{font-style:normal;font-size:13px;color:var(--mut)}
+.loc.here{border-color:var(--acc)}
+.btn{background:var(--acc);color:#062019;border:0;padding:8px 18px;font-weight:700}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.hint{font-size:14px;color:var(--mut);margin:0}
+</style>
+<main class="wrap" id="main"></main>
+
+<style>
+#talk{position:fixed;inset:0;z-index:9;background:#050a0bd9;display:none;place-items:end center;padding:12px}
+#talk.on{display:grid}
+@media(min-width:700px){#talk{place-items:center}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;width:100%;max-width:640px;max-height:92dvh;overflow:auto;padding:16px}
+.who{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center}
+.who .num{width:64px;height:82px;font-size:28px}
+.say{background:var(--paper);color:var(--paperInk);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:16px;position:relative}
+.say q{quotes:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:40px;background:#0f1d1f;border:1px solid var(--line);padding:4px 12px;font-size:14px}
+.chips button.asked{opacity:.55}
+.chips button b{color:var(--acc);font-weight:700;margin-inline-end:4px}
+.ev{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;background:#0f1d1f;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.ev b{font-size:16px}
+.ev p{margin:0;font-size:14px;color:var(--mut)}
+.ev .an{color:var(--ink);border-inline-start:3px solid var(--acc);padding-inline-start:8px;margin-top:4px}
+.log p{margin:0 0 10px;font-size:14px;border-inline-start:2px solid var(--line);padding-inline-start:10px}
+.log p b{color:var(--acc)}
+.q{background:#0f1d1f;border:1px solid var(--line);border-radius:12px;padding:12px}
+.q h3{font-size:22px;margin-bottom:8px}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:15px}
+.q input{width:20px;height:20px;accent-color:var(--acc);margin-top:2px;flex:none}
+#toast{position:fixed;z-index:30;left:50%;bottom:14px;transform:translateX(-50%) translateY(150%);width:min(520px,calc(100% - 24px));background:var(--paper);color:var(--paperInk);border-radius:12px;padding:10px 14px;z-index:10;transition:transform .3s;font-size:15px}
+#toast.on{transform:translateX(-50%) translateY(0)}
+</style>
+<div id="talk" role="dialog" aria-modal="true"><div class="box" id="talkBox"></div></div>
+<div id="toast" role="status"></div>
+<div id="solveWin" role="dialog" aria-modal="true"></div>
+<div id="undoBar"><span>Wrong card?</span><button type="button" class="btn alt" id="bUndo">Undo last scan</button></div>
+<div id="ask" role="alertdialog" aria-modal="true"><div class="abox"><p id="askText"></p><div class="row"><button class="btn alt" id="askNo" type="button">Cancel</button><button class="btn" id="askYes" type="button">Yes</button></div></div></div>
+<div id="crime" role="dialog" aria-modal="true">
+ <div class="bar"><b><span id="crimeTitle"></span><small id="crimeInfo"></small></b><button class="btn alt" id="crimeDone" type="button">Done looking</button></div>
+ <div id="pano"><div id="panoTrack"></div><div class="zoom"><button class="zbtn" id="zoomIn" type="button" aria-label="Zoom in">+</button><button class="zbtn" id="zoomOut" type="button" aria-label="Zoom out">−</button></div><button id="panoL" type="button" aria-label="Look left">‹</button><button id="panoR" type="button" aria-label="Look right">›</button></div>
+ <div class="foot"><p>Pinch, double-tap or + to zoom in · drag to look around.</p></div>
+</div>
+<button id="scanFab" type="button">📷 Scan</button>
+<div id="scan" role="dialog" aria-modal="true"><div class="sbox">
+ <video id="cam" playsinline muted></video>
+ <p id="scanMsg">Point the camera at a card's QR code.</p>
+ <div id="scanPick"></div>
+ <div class="act"><button class="btn alt" id="bPick" type="button">Pick the card by hand</button><button class="btn alt" id="bRescan" type="button" style="display:none">Scan again</button><button class="btn" id="bScanClose" type="button">Close</button></div>
+ <button class="btn alt" id="bUndoScan" type="button" style="font-size:12px;padding:4px 10px;justify-self:start">Undo last scan</button>
+ <button class="btn alt" id="bForget" type="button" style="font-size:12px;padding:4px 10px;justify-self:start">Forget learned cards</button>
+</div></div>
+
+
+<script>
+{
+const $=i=>document.getElementById(i);
+
+/* ===================== CASE DATA ===================== */
+const CASE_TITLE="The Ninth Hour · Part 2: Threadneedle Street";
+const CASE_KEY="coc-heist-2";
+const EPISODE=2;
+const NEXT={href:"part3.html",title:"Part 3: The Vault"};
+const CARRY={from:"coc-heist-1",title:"Part 1",ppl:["dex","owen","juliet"],ev:["claim","dna","breach","cctv"],locs:["rk"],where:["juliet"]};
+const START=19*60;
+const START_AT="st";
+const START_LOCS=["sy","st"];
+const START_PPL=["bello","chief"];
+const CHIEF="chief";
+const LOC={
+ sy:{name:"Scotland Yard",letter:"⌂",place:"Your office",desc:"Two days without sleep, a whiteboard full of photos from Aldwych, and the Chief's door."},
+ st:{name:"The City",letter:"B",place:"Threadneedle Street cordon",desc:"Wet cobbles and blue lights between the Royal Exchange and the old banks. Bank junction has been evacuated for the third time in two days.",search:true,sceneName:"the Threadneedle Street cordon"},
+ ws:{name:"South Bank",letter:"C",place:"Dawes Effects, Arch 14, Waterloo",desc:"A railway arch under the tracks near Waterloo, full of props: a dinosaur head, a Roman bust, a fog machine. Trains rumble overhead every few minutes.",search:true,sceneName:"the Dawes Effects workshop"},
+ lk:{name:"Camden Town",letter:"E",place:"Lock-up 7, Camden railway arches",desc:"A row of rusty garage doors under the railway. Armed officers have number 7 surrounded."},
+ rk:{name:"Mayfair & Marylebone",letter:"K",place:"Rook Security Ltd",desc:"The lights are still on at Rook Security. A TV in reception is showing the evacuation live."}
+};
+const PPL={
+ bello:{card:"20",name:"Sgt Ada Bello",role:"Bomb disposal, Met Explosives Unit",loc:"st"},
+ marco:{card:"25",name:"Marco Rossi",role:"Runs the coffee kiosk on Threadneedle Street",loc:"st"},
+ mick:{card:"23",name:"Mick Dawes",role:"Special-effects maker for film and theatre",loc:"ws"},
+ kit:{card:"19",name:"Kit Mendes",role:"Mick's apprentice",loc:"ws"},
+ dex:{card:"40",name:"Dex Varga",role:"Wanted for the Aldwych blast",loc:"lk"},
+ owen:{card:"32",name:"Owen Pike",role:"Software engineer at Rook Security. Still missing",loc:null},
+ juliet:{card:"03",name:"Juliet Rook",role:"Founder of Rook Security",loc:"rk"},
+ chief:{card:"30",name:"Chief Supt. Bernard Hale",role:"Your boss at Scotland Yard",loc:"sy"}
+};
+const EV={
+ /* carried over from Part 1 */
+ claim:{also:"Papers",card:"10",name:"The 'Ninth Hour' claim",desc:"From Part 1: 'Today Aldwych. Next, the heart of the money.' Written at 03:30, before the blast, on [[owen|Owen Pike]]'s server."},
+ dna:{card:"08",name:"DNA report",desc:"From Part 1: the DNA on the hi-vis jacket at Aldwych belongs to [[dex|Dex Varga]]."},
+ breach:{cat:"Signs and symbols",name:"The blown-open archway",desc:"From Part 1: the Aldwych blast opened a way into the sealed Post Office tunnels that run under the City."},
+ cctv:{also:"Photos and cameras",card:"09",name:"Gate camera still",desc:"From Part 1: a very big man in an orange hi-vis jacket going into Aldwych at 02:08. A white 'LDN TELECOM' van at the kerb."},
+ money:{also:"Bags and fashion",card:"01",name:"Envelope of cash",desc:"From Part 1: £5,000 paid to the dead worker by 'Long Shot Pictures Ltd'."},
+ server:{cat:"Computer devices",name:"Owen's home server",desc:"From Part 1: plans of the old Post Office tunnels with a route marked east towards the City, and a note: 'J wants the plans by Friday.'"},
+ notebook:{cat:"Books and magazines",name:"Owen's notebook",desc:"From Part 1: 'They said nobody would get hurt… I'm out. Thursday is NOT my problem.'"},
+ boarding:{cat:"Papers",name:"Boarding pass",desc:"From Part 1: a one-way ticket to New York for [[owen|Owen Pike]], Thursday 17 April, 22:45, paid with a Rook Security card."},
+ hr:{cat:"Papers",name:"Owen's HR file",desc:"From Part 1: a warning letter and printed extremist posts, signed by [[juliet|Juliet Rook]]."},
+ /* Part 2 */
+ bag:{cat:"Bags and fashion",name:"Grey sports bag",desc:"Left by the litter bin. Inside: a cardboard tube wrapped in tape and a metal canister. The bomb robot opened it at 19:20."},
+ timer:{cat:"Kitchen utensils",also:"High tech devices",name:"Kitchen timer with wires",desc:"A cheap digital kitchen timer with coloured wires taped to it. The wires lead into the bag."},
+ print:{card:"07",name:"Thumbprint lift",desc:"A thumbprint lifted from under the battery flap of the kitchen timer."},
+ cup:{cat:"Tableware",also:"Trash",name:"Coffee cup on the bench",desc:"A half-drunk coffee from [[marco|Marco]]'s kiosk, left on the bench. Dark red lipstick on the lid."},
+ camlead:{cat:"Photos and cameras",lead:"cctv2",name:"Street camera",desc:"A City of London camera on the corner of the Royal Exchange. [[bello|Sgt Bello]] can get the footage."},
+ cctv2:{cat:"Photos and cameras",name:"Street camera still",desc:"18:31: a very big man in a dark cap puts the grey sports bag down beside the bin and walks off towards Bank."},
+ scares:{cat:"Papers",name:"Police log of the scares",desc:"Tuesday 07:50, Moorgate. Wednesday 08:20, Cornhill. Wednesday 18:40, Threadneedle Street. Each time: a bag with wires, a 999 call, a two-hour evacuation."},
+ citymap:{cat:"Papers",name:"City of London map",desc:"Pinned on the workshop wall: a street map of the City with four red circles drawn on it in marker pen."},
+ calendar:{cat:"Office materials",name:"April calendar",desc:"On the workshop wall: April 2025. Thursday the 17th is circled in red ink."},
+ boxes:{cat:"Boxes and packages",name:"Stage smoke boxes",desc:"Cardboard boxes of stage smoke canisters: batch 0386, 0419, 0427, 0452."},
+ flip:{cat:"Communication devices",name:"Cheap flip phone",desc:"A cheap black flip phone on the workbench, next to the soldering iron."},
+ hivis2:{cat:"Clothes",name:"Yellow hi-vis jacket",desc:"On the costume rail. Brand new, size XXL, with a badge sewn on the chest: 'LDN TELECOM'."},
+ plans:{also:"Papers",card:"14",name:"Building plans",desc:"Rolled-up builders' plans from [[dex|Dex]]'s holdall: an old stone building, three floors and a basement marked 'VAULT'. A pencil line runs up into the vault from a tunnel below. The name of the building has been cut off."}
+};
+const EXP={path:{name:"Dr Jeremy King",role:"Doctor – Morgue"},lab:{name:"Lou Chin",role:"Scientist – Forensic Lab"},cyber:{name:"Eric Gloomerry",role:"Hacker – Intelligence Bureau"},crim:{name:"Harvey Marshall",role:"Criminologist – Criminal Profiling"}};
+const ANALYSIS={
+ claim:["cyber","Same as on Monday: written at 03:30, before the Aldwych blast, and sent from [[owen|Owen Pike]]'s server."],
+ dna:["lab","Still a solid match for [[dex]]."],
+ breach:["cyber","The old Post Office tunnels run east from Aldwych, right under the City."],
+ cctv:["cyber","A big man, about 1.95 m. The 'LDN TELECOM' van is fake."],
+ money:["lab","New notes from Long Shot Pictures Ltd, a mailbox company with [[owen|Owen Pike]] listed as its director."],
+ server:["cyber","Tunnel plans and a note: 'J wants the plans by Friday.'"],
+ notebook:["cyber","[[owen|Owen]] wanted out. 'Thursday is NOT my problem.'"],
+ boarding:["cyber","One-way to New York on Thursday night, paid on a Rook Security card."],
+ hr:["cyber","The forum account was opened from Rook Security's own office network."],
+ bag:["lab","The canister is stage smoke – completely harmless, but on an X-ray it looks like the real thing. It's stamped 'BATCH 0441 – Dawes Effects, Arch 14, Waterloo'. That's a props firm run by [[mick]], under the arches at [[l:ws|Waterloo]].[[@mick]]"],
+ timer:["lab","A £4 kitchen timer. The wires don't go anywhere. But there's a clean thumbprint under the battery flap. Here's the lift (07)."],
+ print:["lab","It's a match for [[dex]] – the same man whose DNA was on the jacket at Aldwych."],
+ cup:["lab","The DNA from the lipstick is a woman's, and she isn't on any database. Keep this cup safe. If you ever get a sample to compare, I can tell you if it's her."],
+ cctv2:["cyber","The big man is the same height and build as the Aldwych man. And look at 18:44, after the call: a woman in a long camel coat and a wide hat by the bench, with a stopwatch in her hand. She stays until the cordon is finished, then walks away. Her face is never on camera."],
+ scares:["crim","Three scares, all within 400 metres of Bank junction, each closer than the last. Someone is measuring how fast you clear the area, how far back the cordon goes and how long you stay away. There'll be one more – the real one."],
+ citymap:["crim","Three of the circles are Moorgate, Cornhill and Threadneedle Street – the three scares, in the right order. The fourth is the corner of Threadneedle Street and Old Broad Street, and nothing has happened there yet. Draw lines between the four and they box in a single block of old banks."],
+ calendar:["crim","Thursday 17 April is the day before Good Friday – the start of a four-day bank holiday. From Thursday night until Tuesday morning, every bank, vault and office in the City will be locked and empty, and nobody will look inside."],
+ boxes:["lab","There's a gap on the shelf where one box is missing: batch 0441. All three bomb scares used canisters from batch 0441. Somebody took the whole box."],
+ flip:["cyber","A burner with one contact in it: 'BIG D'. That number was in the City at 07:50 on Tuesday, 08:20 this morning and 18:40 tonight – every scare. Every night it goes back to the same place: Lock-up 7 under the railway arches in [[l:lk|Camden]].[[@dex]]"],
+ hivis2:["lab","Same make as the orange jacket at Aldwych, and the same fake company badge – 'LDN TELECOM', like the van outside the station. These jackets were made here."],
+ plans:["lab","Victorian builders' plans, about 1870. The corner of the street grid matches Threadneedle Street and Old Broad Street – the fourth circle on the map. That building is Halden & Pryce, a private bank that stores gold for its clients in its basement vault. The pencil line comes up into the vault from one of the old Post Office tunnels underneath."]
+};
+const GIVES={timer:["print","Here's the thumbprint lift (07)."]};
+const AN_UNLOCK={};
+const T={
+ bello:{
+  intro:"Detective. Sgt [[bello|Ada Bello]], bomb disposal. Third one in two days, and it's another fake. My robot opened the bag twenty minutes ago.",
+  self:"Fifteen years in the Explosives Unit. These are the best fakes I've ever seen – wires, timer, a canister that shows up just right on an X-ray. Here's the police log of all three scares. Each one shuts Bank junction for two hours. Tonight's 999 call came from [[marco|Marco Rossi]], who runs the coffee kiosk right here by the cordon.[[@marco]]",
+  bag:"The canister's stamped with a maker's name: Dawes Effects. It's a props firm for film and theatre, run by a [[mick]] under the arches at [[l:ws|Waterloo]].",
+  camlead:"The corner camera caught the drop. Here – the street camera still.",
+  cctv2:"Big lad. He doesn't hurry. He's done this before.",
+  scares:"Moorgate, Cornhill, now here. Every time a bit closer to the Bank of England. My lads are exhausted.",
+  marco:"[[marco|Marco]] runs the coffee kiosk. He made the 999 call tonight.[[@marco]]",
+  juliet:"[[juliet|Juliet Rook]]? She was on the phone to me ten minutes after the call, asking how long the cordon would stay up and how far back it went. Says the banks pay her to plan their evacuations. Very thorough woman.",
+  dex:"That's a name I know. 2014, stolen explosives from a quarry in Derbyshire. If he's behind this, the next one might not be a fake.",
+  owen:"No idea.",
+  mick:"[[mick|Dawes]]? Never met him. Film people.",
+  kit:"Don't know her.",
+  chief:"Your Chief wants this stopped by Thursday. Don't we all.",
+  timer:"Kitchen timer. Four quid at any supermarket. The wires don't go anywhere.",
+  cup:"That cup was there when we arrived. Still warm.",
+  breach:"A hole into the old Post Office tunnels? Then I don't think these scares are about scaring anybody.",
+  default:"Not my area, Detective."
+ },
+ marco:{
+  intro:"Madonna, again! Every day this week, police, police. I'm [[marco|Marco]]. My kiosk is right there – nobody's buying coffee tonight.",
+  self:"Twenty years selling coffee to bankers. Tonight, 18:31, a huge man in a dark cap puts a sports bag by the bin and walks away – no hurry. I saw the wires sticking out and I called 999. Then everyone is running.",
+  cup:"That's my cup! A lady bought it at quarter to seven, after the police came. Very smart – long camel coat, big hat, sunglasses at night. She stood by the bench with a stopwatch and wrote in a little book the whole time. She was here on Monday too, asking me which offices stay open over Easter. I said nobody stays open over Easter.",
+  bag:"That's the bag. Grey. Heavy-looking.",
+  cctv2:"Yes, that's him. Like a fridge with legs.",
+  dex:"Big, shaved head? Yes – that's the man with the bag.",
+  bello:"The bomb lady. She's very brave. She took a coffee from me, at least.",
+  juliet:"I don't know names. Rich people don't tell me their names.",
+  owen:"No.",
+  mick:"No.",
+  kit:"No.",
+  chief:"Tell your boss to catch them. I'm losing money.",
+  scares:"Three times this week the police sent everyone away. Three times I lose my lunch trade.",
+  default:"I just make the coffee, Detective."
+ },
+ mick:{
+  intro:"Police? I've got a show in Woking on Saturday, I haven't got time for… what's this about? [[kit]], put the kettle on.[[@kit]]",
+  self:"[[mick|Mick Dawes]]. Twenty-two years of special effects – fog, fake blood, breakaway glass, the lot. All legal.",
+  bag:"…That's one of my canisters. Look, a film company hired me – Long Shot Pictures. A thriller about bombs in the City. They wanted realistic prop devices – timers, wires, the works. Paid cash, up front. I thought it was a film!",
+  money:"Long Shot Pictures – that's them. They paid me in brand-new fifties too.",
+  boxes:"Batch 0441 – the whole box went to Long Shot. Their driver picked it up.",
+  dex:"That's their driver – 'Big D'. He collected everything. I didn't ask questions. You don't ask a man that size questions.",
+  flip:"That's for Big D. The producer gave it to me – 'only ring him on that', she said.",
+  juliet:"Never heard of her. The producer? Posh woman, never gave a name. Camel coat, sunglasses indoors. Paid in cash and said thank you like the Queen.",
+  calendar:"The producer circled that herself. 'Big shoot day', she said. Thursday the 17th.",
+  citymap:"The producer pinned that up. 'Locations', she said. I didn't look closely.",
+  hivis2:"Costume order for Long Shot. Two of them, orange and yellow, with a fake company badge. I made the orange one first.",
+  kit:"[[kit|Kit]]'s my apprentice. Good with a soldering iron. Talks too much.",
+  print:"Big D's print? Then it's on him, not me.",
+  timer:"I built those. Props! They do nothing!",
+  owen:"Never heard of him.",
+  bello:"Bomb disposal? Oh, God.",
+  marco:"Who?",
+  chief:"I'm not saying another word without a solicitor. …All right, one more word.",
+  breach:"Tunnels? I make fake blood, mate. I don't dig tunnels.",
+  claim:"The Ninth Hour? That's the… oh no. Oh no no no. I didn't know. I swear I didn't know.",
+  default:"Don't know anything about that."
+ },
+ kit:{
+  intro:"Hi. Is [[mick|Mick]] in trouble? He's been weird all week.",
+  self:"Two years as [[mick|Mick]]'s apprentice. A month ago he took a big cash job – 'realistic devices' for a thriller. I said they looked too real. He told me to shut up and solder.",
+  mick:"He's not a bad bloke. He just loves cash and hates questions.",
+  dex:"Big D? Him. He collected the props. He's been sleeping in a lock-up in [[l:lk|Camden]] – number 7, under the railway. I took a box of wire over there last week.[[@dex]]",
+  juliet:"The producer? I never heard her name. Posh, camel coat, big hat, sunglasses indoors. She wrote on our calendar herself – with a fat gold fountain pen. [[mick|Mick]] said, 'Nice pen.' She said, 'It has my initials on it, darling. Don't get ideas.'",
+  calendar:"The producer circled that. Thursday. 'That's the day,' she said. Not 'the shoot', just 'the day'.",
+  citymap:"She brought that map. She put the circles on it herself. The fourth one she drew twice, really hard.",
+  boxes:"Batch 0441 went to Long Shot. All of it.",
+  flip:"[[mick|Mick]] only uses that to ring Big D.",
+  hivis2:"I sewed those badges. LDN TELECOM. [[mick|Mick]] said it was for the film.",
+  owen:"No. Who's that?",
+  bello:"Bomb disposal? Wow.",
+  marco:"No idea.",
+  chief:"Is he scary? He sounds scary.",
+  cup:"Red lipstick… the producer wore dark red lipstick. I noticed because it was on her coffee cup here too.",
+  default:"Sorry, no idea."
+ },
+ dex:{
+  intro:"*Armed officers have [[dex|Dex Varga]] face down on the wet cobbles when you arrive. In his holdall, beside a sleeping bag, they find a roll of old building plans (14). He looks up at you and says nothing.*",
+  self:"Not saying nothing.",
+  owen:"The kid's fine. He's somewhere safe and dry. That's all you get.",
+  juliet:"*He looks away a little too quickly.* Never heard of her.",
+  mick:"He makes toys. Ask him.",
+  kit:"Who?",
+  print:"So I touched a kitchen timer. Kitchen timers ain't illegal.",
+  dna:"So I lost a jacket.",
+  cctv:"Could be anyone.",
+  cctv2:"Lots of big blokes in London.",
+  breach:"No comment.",
+  plans:"Found them in a skip.",
+  calendar:"Thursday's a good day for fishing.",
+  cup:"Not my lipstick.",
+  claim:"*He snorts.* Ninth Hour. Yeah. Scary.",
+  bello:"Tell her she's got a nice robot.",
+  marco:"Never had his coffee.",
+  chief:"Tell him I want a lawyer.",
+  money:"Not my money. I'm skint. Look at my sleeping bag.",
+  default:"No comment."
+ },
+ juliet:{
+  intro:"Detective, again. You look exhausted. Sit down. I've had the banks on the phone all evening – they're terrified.",
+  self:"Since Monday the private banks around Threadneedle Street have hired me to coordinate their evacuations. Who goes, where they go, how long they stay out. It's what I do.",
+  owen:"Still no word? I told you on Monday – that boy was trouble.",
+  dex:"No idea who that is.",
+  bello:"[[bello|Sgt Bello]]'s excellent. I've been liaising with her about the cordons.",
+  marco:"The coffee man? I'm afraid I don't drink kiosk coffee, Detective.",
+  mick:"Never heard of him.",
+  kit:"I don't know her.",
+  cup:"Dark red lipstick? Half the women in the City wear it.",
+  calendar:"Maundy Thursday. Half the City will be on a train to the country by lunchtime.",
+  citymap:"Four circles round Bank junction? The Ninth Hour, obviously. You should be looking for [[owen|Owen]].",
+  plans:"Victorian plans. Could be any building in the Square Mile.",
+  scares:"Three scares in two days. My clients are at breaking point.",
+  claim:"'The heart of the money.' I've been saying it since Monday – they're going after the City.",
+  chief:"[[chief|Bernard]] rang me this afternoon. I told him exactly what I told you.",
+  money:"Long Shot Pictures? Still never heard of it.",
+  hr:"I stand by every word of that file.",
+  boarding:"A one-way ticket to New York on Thursday night? That rather proves my point.",
+  default:"I'm afraid I can't help you there, Detective."
+ },
+ chief:{
+  intro:"Third bomb scare in two days – another fake bag, this time on Threadneedle Street. [[bello]] is at the cordon. [[dex|Dex Varga]] is still out there, and so is [[owen|Owen Pike]]. And I have a feeling all of this is about something else. Find out what. When you know, come back and tell me.",
+  self:"I haven't been home since Sunday. Neither have you, by the look of you.",
+  bello:"Best bomb tech in London. Listen to her.",
+  marco:"A coffee seller who sees everything. Buy a coffee.",
+  mick:"A props man making fake bombs. Either he's a criminal or he's an idiot. Possibly both.",
+  kit:"Apprentices always know more than their bosses think.",
+  dex:"Find him. Today.",
+  owen:"Still missing. That worries me more and more.",
+  juliet:"[[juliet|Juliet]] rang me this afternoon. She's very keen on [[owen|Owen Pike]] as our man. Very keen.",
+  scares:"Three scares, two hours each. Somebody's practising.",
+  cup:"A woman at the scene with a stopwatch? Now that's interesting.",
+  calendar:"Thursday. Tomorrow. Before a four-day weekend.",
+  plans:"A bank vault with a tunnel under it. So that's what the Ninth Hour really is.",
+  print:"[[dex|Varga]] again. Good.",
+  breach:"A hole into the tunnels on Monday, bomb scares on Tuesday and Wednesday. It's all one job.",
+  default:"Don't waste my time with that. Bring me something solid."
+ }
+};
+const CATTALK={
+ bello:{"Papers":["The log of all three scares – here.","scares"],"Photos and cameras":["The corner camera caught the drop. Here – the street camera still.","cctv2"]},
+ marco:{"Tableware":["That's my cup! A smart lady in a camel coat bought it after the police came. She stood by the bench with a stopwatch."]},
+ kit:{"Office materials":["The producer circled the date on the calendar. Thursday."],"Keys and locks":["Big D's lock-up is number 7 in [[l:lk|Camden]].[[@dex]]"]},
+ mick:{"Papers":["Long Shot paid cash. No paperwork. That's how I like it."]},
+ dex:{"Papers":["Found them in a skip."]}
+};
+const UNLOCK={
+ "bello:self":{ev:["scares"]},
+ "bello:camlead":{ev:["cctv2"]},
+ "dex:intro":{ev:["plans"]}
+};
+const CATS=["Animals","Bags and fashion","Bedding","Blood and organs","Books and magazines","Bottles","Boxes and packages","Clothes","Communication devices","Computer devices","Cords and restraining devices","Decoration items","DIY tools","Firearms","Flammable objects","Food","Footprints and traces","Furniture","Games and toys","Gardening tools","High tech devices","Jewelry","Keys and locks","Kitchen utensils","Liquids","Medicine and drugs","Melee weapons","Office materials","Papers","Photos and cameras","Plants","Signs and symbols","Sport items","Tableware","Toiletries and hygiene","Trash","Vehicles"];
+const SCENE={
+ st:{"Bags and fashion":["bag"],"Kitchen utensils":["timer"],"High tech devices":["timer"],"Tableware":["cup"],"Photos and cameras":["camlead"],
+  "Trash":[null,"The litter bin is half full of sandwich wrappers. The bag was put next to it, not in it."],
+  "Signs and symbols":[null,"'Threadneedle Street EC2.' The Royal Exchange on one side, old private banks on the other. Brass plates on the doors: Morrow & Co, the Albion Trust, Halden & Pryce."],
+  "Vehicles":[null,"The bomb-disposal robot and a police van with its back doors open. Nothing out of place."],
+  "Furniture":[null,"A wet wooden bench facing the cordon. A good seat for watching the police at work."],
+  "Liquids":[null,"Puddles and rain. Blue lights in every one."],
+  "Cords and restraining devices":[null,"Police tape, three lines deep. The cordon goes all the way round the block."],
+  "Communication devices":[null,"[[bello|Sgt Bello]]'s radio crackles: the all-clear will be given at 20:40."]},
+ ws:{"Papers":["citymap"],"Office materials":["calendar"],"Boxes and packages":["boxes"],"Communication devices":["flip"],"Clothes":["hivis2"],
+  "DIY tools":[null,"A soldering iron, pliers, spools of coloured wire – the same cheap red, blue, yellow and green wire as on the fake timer."],
+  "Cords and restraining devices":[null,"A soldering iron, pliers, spools of coloured wire – the same cheap red, blue, yellow and green wire as on the fake timer."],
+  "Signs and symbols":[null,"A sign: 'PROPS – COSTUMES – SET DRESSING – SPECIAL EFFECTS'. A sticky note: 'Fog, fans, power, check levels'."],
+  "Melee weapons":[null,"A rubber sword and a plastic knight's helmet. All fake."],
+  "Decoration items":[null,"A dinosaur head, a Roman bust, a fake moon, a skull, a treasure chest. Film props, all of them."],
+  "Photos and cameras":[null,"Old black-and-white photos of London bridges and St Paul's pinned beside the map."],
+  "Tableware":[null,"A mug: 'BUILD. REHEARSE. PERFORM.' Cold tea inside."],
+  "Kitchen utensils":[null,"A mug: 'BUILD. REHEARSE. PERFORM.' Cold tea inside."],
+  "Vehicles":[null,"A toy car on the shelf. And a real van outside with 'Dawes Effects' on the side."]}
+};
+const PANO={st:{img:"img/street.jpg",ov:""},ws:{img:"img/workshop.jpg",ov:""}};
+const LOOK_SECONDS=60,RELOOK_MIN=10;
+const PROFILE={
+ bello:"Calm, precise, unimpressed. She knows the difference between a bomb and a prop better than anyone in London.",
+ marco:"A man who watches the same street every day for twenty years notices when someone new arrives. Trust his eyes.",
+ mick:"Greedy, cowardly and genuinely shocked. He built the props and took the money; he didn't think about what they were for.",
+ kit:"Observant and fed up. She's been waiting for someone to ask her.",
+ dex:"Loyal to whoever pays him, and afraid of them too. Watch his face when you say a name.",
+ owen:"Still missing for three days now. Whoever has him needs him for something – probably the tunnels.",
+ juliet:"She has her hands on the cordons, the evacuations and the banks. Every answer arrives before the question. That's not innocence; it's preparation.",
+ chief:"Your own boss? Impatient, honest to a fault. Keep him off your suspect list."
+};
+const QUIZ=[
+ {q:"Who planted the fake bomb on Threadneedle Street?",type:"ppl",a:["dex"]},
+ {q:"Who built the fake bombs?",type:"ppl",a:["mick"]},
+ {q:"Which evidence links the bomb scares to the Aldwych blast?",type:"ev",a:["print","hivis2"]},
+ {q:"When is the real job planned?",type:"ev",a:["calendar"]},
+ {q:"What is the crew's real target?",type:"ev",a:["plans"]}
+];
+const SOLUTION="The bomb scares were rehearsals. 'Long Shot Pictures' – the same mailbox company that paid the dead worker at Aldwych – hired Mick Dawes (23) to build realistic prop bombs from stage smoke canisters, batch 0441. Dex Varga (40) collected them and planted all three, and his thumbprint (07) is on tonight's timer. The jackets with the fake 'LDN TELECOM' badge were made in the same workshop. Each scare cleared Bank junction for two hours while a woman in a camel coat stood by the cordon with a stopwatch. The map and the calendar show the plan: a fourth scare on Thursday 17 April – the start of the four-day Easter weekend – on the corner of Threadneedle Street and Old Broad Street. The plans (14) in Dex's holdall show what is on that corner: the gold vault of Halden & Pryce, with a tunnel underneath it. The Aldwych blast opened the way in. The Ninth Hour never existed. It's a bank robbery. Dex isn't talking, Owen Pike is still missing – and someone with a gold fountain pen and dark red lipstick is still giving the orders.";
+const CHIEFCALL={at:1320,line:"I've got the City of London Police, the Bank of England and the Home Office all asking the same thing: what is going to happen on Thursday? Come back to the Yard and tell me."};
+const EVICON={claim:"📄",dna:"🧬",breach:"🧱",cctv:"📹",money:"💰",server:"🖥",notebook:"📓",boarding:"✈️",hr:"🗂",bag:"👜",timer:"⏲",print:"🖐",cup:"☕",camlead:"📹",cctv2:"📹",scares:"📋",citymap:"🗺",calendar:"📅",boxes:"📦",flip:"📱",hivis2:"🦺",plans:"📐"};
+const INTRO=`<p>Wednesday 16 April, 19:00. Two days after Aldwych, the City of London is jumpy. On Tuesday morning a bag with wires closed Moorgate. This morning it was Cornhill. At 18:40 tonight a third bag turned up on <b>Threadneedle Street</b>, outside the Royal Exchange, and Bank junction was evacuated again.</p><p>All three were fakes. <b>Dex Varga (40)</b> and <b>Owen Pike (32)</b> are still missing. Somebody is getting ready for something.</p><p class="hint">Part 2 of 3. What you find here carries over to Part 3.</p>`;
+const SETUP=`Place the <b>Scotland Yard</b> board and <b>The City (B)</b> beside the evidence board. Put bomb-disposal officer <b>Sgt Ada Bello (20)</b> on The City board and your boss, <b>Chief Supt. Bernard Hale (30)</b>, on the Scotland Yard board, and lay out the four forensic contact boards. Cards you found in Part 1 – <b>Dex Varga (40)</b>, <b>Owen Pike (32)</b> and <b>Juliet Rook (03)</b> with the <b>Mayfair &amp; Marylebone (K)</b> board – go back on the table.`;
+
+const fresh0=()=>({t:START,at:START_AT,locs:START_LOCS.slice(),ppl:START_PPL.slice(),where:Object.fromEntries(START_PPL.map(p=>[p,1])),visit:0,scenes:[],looked:null,ev:[],an:{},asked:{},searched:{},journal:[],tab:"scene",talk:null,ans:{},done:false,started:false,qi:0});
+const fresh=()=>{const s=fresh0();
+ if(typeof CARRY!=="undefined"&&CARRY){let prev=null;try{prev=JSON.parse(localStorage.getItem(CARRY.from))}catch(e){}
+  const addP=p=>{if(PPL[p]&&!s.ppl.includes(p))s.ppl.push(p)};
+  const addE=e=>{if(EV[e]&&!EV[e].lead&&!s.ev.includes(e)){s.ev.push(e);if(ANALYSIS[e])s.an[e]=1;return 1}return 0};
+  const addL=l=>{if(LOC[l]&&!s.locs.includes(l))s.locs.push(l)};
+  CARRY.ppl.forEach(addP);CARRY.ev.forEach(addE);(CARRY.locs||[]).forEach(addL);(CARRY.where||[]).forEach(p=>{if(PPL[p])s.where[p]=1});
+  let extra=0;if(prev&&prev.ev){prev.ev.forEach(e=>{extra+=addE(e)});(prev.ppl||[]).forEach(addP)}
+  s.carried={found:!!(prev&&prev.started),solved:!!(prev&&prev.done),extra};
+  s.journal.push({t:String(Math.floor(START/60)%24).padStart(2,"0")+":"+String(START%60).padStart(2,"0"),who:"Case file",txt:"Carried over from "+CARRY.title+": "+s.ev.map(e=>EV[e].name).join(", ")+"."})}
+ return s};
+function carryInfo(){if(typeof CARRY==="undefined"||!CARRY)return "";const c=S.carried||{};
+ const list=S.ev.map(e=>EV[e].name+(EV[e].card?" ("+EV[e].card+")":"")).join(", ");
+ return `<p class="hint">📁 <b>Carried over from ${esc(CARRY.title)}:</b> ${esc(list)}.${c.found?(c.extra?` That includes ${c.extra} extra item${c.extra>1?"s":""} you found in your own game.`:""):` (You haven't played ${esc(CARRY.title)} on this device, so you start with the standard case file.)`} People already known: ${esc(S.ppl.filter(p=>p!==CHIEF&&!START_PPL.includes(p)).map(p=>PPL[p].name+" ("+PPL[p].card+")").join(", "))}.</p>`}
+function recordResult(right,n,mins){try{const k="coc-heist-results";const r=JSON.parse(localStorage.getItem(k)||"{}");r[EPISODE]={right,n,mins};localStorage.setItem(k,JSON.stringify(r))}catch(e){}}
+let S=fresh();
+const KEY=CASE_KEY;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.t){S=Object.assign(fresh(),s);S.where=S.where||{};S.xp=null;S.talk=null}}catch(e){}}
+
+const hhmm=m=>String(Math.floor(m/60)%24).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let tt;function toast(m){const el=$("toast");el.textContent=m;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),3200)}
+function mk(str,unlock){
+ const ppl=[],locs=[],at=[];
+ const out=String(str).replace(/\[\[@([a-z0-9]+)\]\]/g,(m,id)=>{at.push(id);return ""}).replace(/\[\[(l:|i:)?([a-z0-9]+)(?:\|([^\]]+))?\]\]/g,(m,pre,id,disp)=>{
+  if(pre==="l:"){const L=LOC[id];if(!L)return disp||id;locs.push(id);return (disp||L.name)+" ("+L.letter+")"}
+  if(pre==="i:"){const E=EV[id];if(!E)return disp||id;return (disp||E.name)+(E.card?" ("+E.card+")":"")}
+  const P=PPL[id];if(!P)return disp||id;ppl.push(id);return (disp||P.name)+" ("+P.card+")"}).replace(/  +/g," ").trim();
+ if(unlock){
+  const wh=new Set(at);ppl.forEach(p=>{if(PPL[p].loc&&locs.includes(PPL[p].loc))wh.add(p)});
+  wh.forEach(p=>{if(PPL[p]&&PPL[p].loc&&!S.where[p]){S.where[p]=1;if(!locs.includes(PPL[p].loc))locs.push(PPL[p].loc);if(S.ppl.includes(p))revealWhere(p)}});
+  locs.forEach(addLoc);ppl.concat(at).forEach(addPpl);
+ }
+ return out}
+function revealWhere(p){const P=PPL[p],L=LOC[P.loc];reveal({kind:"person",tag:"Whereabouts found",icon:`<span class="bignum">${P.card}</span>`,title:P.name,small:L.name+" ("+L.letter+")",sub:"Now you know where to find "+P.name+": put card "+P.card+" on the "+L.name+" ("+L.letter+") board.",tab:"people"})}
+const say=s=>mk(s,true),txt=s=>mk(s,false);
+function note(who,txt){S.journal.unshift({t:hhmm(S.t),who,txt})}
+function addEv(id){if(id&&!S.ev.includes(id)){const li=S.ev.findIndex(e=>EV[e].lead===id);if(li>=0)S.ev.splice(li,1,id);else S.ev.push(id);evFly(id);if(EV[id].who)addPpl(EV[id].who)}}
+const flyQ=[];let flying=false;
+function evFly(id){const e=EV[id];reveal({tag:e.lead?"New lead":e.card?"Special item "+e.card:"New evidence",icon:EVICON[id]||"🔎",title:e.name,small:e.card?"#"+e.card:e.cat,sub:e.lead?"Place the “"+e.cat+"” card on the table – "+e.desc:e.card?"Place special item card "+e.card+" on the table.":"Place the “"+e.cat+"” card on the table.",tab:"ev"})}
+function convoOpen(){return !!(S.talk||S.xp)}
+function reveal(o){flyQ.push(o);if(!flying&&!convoOpen())nextFly()}
+function flushReveals(){if(!flying&&!convoOpen()&&flyQ.length)nextFly()}
+function pendingNote(){const n=flyQ.filter(o=>o.title);return n.length?`<p class="newcards">🆕 New cards – you will see where they go when you finish here: ${n.map(o=>esc(o.title)+(o.icon&&o.icon.includes("bignum")?"":"")).join(", ")}</p>`:""}
+function nextFly(){
+ if(convoOpen()){flying=false;return}
+ const o=flyQ.shift();if(!o){flying=false;return}flying=true;
+ const el=document.createElement("div");el.className="evfly";el.setAttribute("role","dialog");
+ el.innerHTML=`<div class="evcard ${o.kind||""}"><span class="evtag">${esc(o.tag)}</span><span class="evicon">${o.icon}</span><b>${esc(o.title)}</b><span class="evcat">${esc(o.small||"")}</span></div><p class="evsub">${esc(o.sub)}</p><button class="btn" type="button">Got it</button>`;
+ document.body.appendChild(el);
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const card=el.querySelector(".evcard"),subEl=el.querySelector(".evsub"),btn=el.querySelector("button");
+ const tabBtn=()=>document.querySelector('#tabs [data-t="'+o.tab+'"]');
+ const done=()=>{el.remove();const t=tabBtn();if(t){t.classList.remove("pulse");void t.offsetWidth;t.classList.add("pulse")}nextFly()};
+ if(reduce||!card.animate){card.style.opacity=1;subEl.style.opacity=1}
+ else{card.animate([{transform:"translateY(40px) scale(.6) rotate(-8deg)",opacity:0},{transform:"translateY(-6px) scale(1.05) rotate(2deg)",opacity:1,offset:.7},{transform:"none",opacity:1}],{duration:450,easing:"cubic-bezier(.2,.9,.3,1.2)",fill:"forwards"});
+  subEl.animate([{opacity:0},{opacity:1}],{duration:300,delay:250,fill:"forwards"});}
+ let gone=false;
+ const go=()=>{if(gone)return;gone=true;
+  if(reduce||!card.animate)return done();
+  const t=tabBtn(),r=card.getBoundingClientRect();
+  let dx=0,dy=innerHeight*0.6;if(t&&!document.body.classList.contains("talking")){const q=t.getBoundingClientRect();dx=q.left+q.width/2-(r.left+r.width/2);dy=q.top+q.height/2-(r.top+r.height/2)}
+  btn.style.visibility="hidden";subEl.animate([{opacity:1},{opacity:0}],{duration:200,fill:"forwards"});
+  el.animate([{background:"#050a0bd0"},{background:"#050a0b00"}],{duration:550,fill:"forwards"});
+  card.animate([{transform:"none",opacity:1},{transform:`translate(${dx}px,${dy}px) scale(.18) rotate(10deg)`,opacity:.2}],{duration:550,easing:"cubic-bezier(.5,0,.75,0)",fill:"forwards"}).onfinish=done;
+ };
+ el.addEventListener("click",go);setTimeout(()=>btn.focus(),50);
+}
+function addPpl(id){if(!PPL[id]||S.ppl.includes(id))return;S.ppl.push(id);const P=PPL[id];const w=P.loc&&S.where[id];reveal({kind:"person",tag:"New person",icon:`<span class="bignum">${P.card}</span>`,title:P.name,small:P.role,sub:"Find character card "+P.card+(w?" and put it on the "+LOC[P.loc].name+" ("+LOC[P.loc].letter+") board.":P.loc?" and keep it beside the boards – you do not know where to find them yet.":" and put it in the middle of the table."),tab:"people"})}
+function sceneAvail(l){return !!(LOC[l]&&LOC[l].search&&(!LOC[l].gated||(S.scenes||[]).includes(l)))}
+function openSceneFor(l){S.scenes=S.scenes||[];if(S.scenes.includes(l))return;S.scenes.push(l);const sn=txt(LOC[l].sceneName||LOC[l].name);reveal({kind:"place",tag:"New place to search",icon:"🔦",title:sn,small:LOC[l].name+" ("+LOC[l].letter+")",sub:"You can now look around "+sn+". Go to "+LOC[l].name+" ("+LOC[l].letter+") and tap Look around.",tab:"scene"})}
+function addLoc(id){if(!S.locs.includes(id)){S.locs.push(id);const L=LOC[id];reveal({kind:"place",tag:"New location",icon:`<span class="bignum">${L.letter||"★"}</span>`,title:L.name,small:L.place||"",sub:"Put the "+L.name+" location board"+(L.letter?" ("+L.letter+")":"")+" on the table.",tab:"map"})}}
+function spend(m){S.t+=m;if(CHIEFCALL&&S.t>=CHIEFCALL.at&&!S.chiefCall){S.chiefCall=1;const line=txt(CHIEFCALL.line);note(PPL[CHIEF].name,line);reveal({kind:"person",tag:"Phone call – "+hhmm(CHIEFCALL.at),icon:"☎",title:PPL[CHIEF].name,small:"Your boss",sub:"\u201c"+line+"\u201d",tab:"scene"})}}
+
+/* ===================== ACTIONS ===================== */
+function go(id){if(id===S.at)return;spend(20);S.at=id;S.visit=(S.visit||0)+1;S.tab="scene";note("Travel","Went to "+LOC[id].name+".");render()}
+function sceneCard(cat){
+ const r=(SCENE[S.at]||{})[cat];const k=S.at+":"+cat;
+ if(!r)return toast("You don't remember seeing anything like that here.");
+ const [ev,tx]=r;
+ if(!ev){const t2=say(tx);if(!S.searched[k]){S.searched[k]=1;note("Search",cat+": "+t2)}toast(t2);render();return}
+ if(S.ev.includes(ev)){toast("You already have "+EV[ev].name+".");return}
+ if(EV[ev].lead&&S.ev.includes(EV[ev].lead)){toast("You already have "+EV[EV[ev].lead].name+".");return}
+ S.searched[k]=1;addEv(ev);note("Search",EV[ev].name+". "+txt(EV[ev].desc));render();
+}
+function analyse(id){
+ const a=ANALYSIS[id];if(!a)return;if(S.an[id])return;spend(10);S.an[id]=1;
+ note(EXP[a[0]].name,EV[id].name+": "+a[1]);toast(EXP[a[0]].name+" reports back");
+ const g=GIVES[id];if(g){note(EXP[a[0]].name,g[1]);addEv(g[0])}render();
+}
+function openTalk(p){S.talk=p;const k=p+":intro";const line=say(T[p].intro);if(!S.asked[k]){S.asked[k]=1;spend(5);note(PPL[p].name,line);applyU(UNLOCK[k])}drawTalk(line);save()}
+function applyU(u){if(!u)return;(u.loc||[]).forEach(addLoc);(u.ppl||[]).forEach(addPpl);(u.ev||[]).forEach(addEv);(u.scene||[]).forEach(openSceneFor)}
+function ask(p,topic){
+ const d=T[p],k=p+":"+topic,first=!S.asked[k];
+ const ct=topic.startsWith("cat:")&&CATTALK[p]?CATTALK[p][topic.slice(4)]:null;
+ const raw=ct?ct[0]:(d[topic]||d.default),known=!!(ct||d[topic]);
+ const line=say(raw);
+ if(first){S.asked[k]=1;spend(5);if(known)note(PPL[p].name+" on "+label(topic),line)}
+ if(ct){if(ct[1])addEv(ct[1]);if(ct[2])openSceneFor(ct[2])}
+ if(known)applyU(UNLOCK[k]);
+ drawTalk(line,topic);render(true);
+}
+const label=t=>t==="self"?"themselves":t==="other"?"that card":t.startsWith("cat:")?t.slice(4):PPL[t]?PPL[t].name:EV[t]?EV[t].name:t;
+
+/* ===================== RENDER ===================== */
+const TABS=[["scene","Here"],["map","Locations"],["people","People"],["ev","Evidence"],["experts","Experts"],["journal","Journal"],["solve","Solve"]];
+function render(keepTalk){
+ $("clock").textContent=hhmm(S.t);$("here").textContent=LOC[S.at].name;
+ $("tabs").innerHTML=TABS.map(([k,n])=>`<button role="tab" aria-selected="${S.tab===k}" data-t="${k}">${n}</button>`).join("");
+ $("tabs").insertAdjacentHTML("beforeend",`<button type="button" id="bRestart" style="opacity:.8">↺ Restart</button>`);
+ $("tabs").querySelectorAll("button[data-t]").forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;render()});
+ $("bRestart").onclick=restartCase;
+ const m=$("main");
+ if(!S.started){m.innerHTML=intro();$("bStart").onclick=()=>{S.started=true;note("Case","Case opened at "+LOC[START_AT].place+".");render()};save();return}
+ m.innerHTML={scene,map,people,ev:evid,experts,journal,solve}[S.tab]();
+ bind();save();flushReveals();
+ if(!keepTalk&&!S.talk)$("talk").classList.remove("on");
+}
+function pcard(p,click=true){const c=PPL[p];return `<button class="pc" ${click?`data-p="${p}"`:"disabled"}><span class="num">${c.card}</span><span><b>${esc(c.name)}</b><span>${esc(c.role)}</span></span></button>`}
+function restartCase(){
+ askYes("Restart the case from the beginning? All progress will be lost. Cards the scanner has learned are kept.","Restart",doRestart);
+}
+function askYes(text,yes,cb){$("askText").textContent=text;$("askYes").textContent=yes;$("ask").classList.add("on");
+ $("askYes").onclick=()=>{$("ask").classList.remove("on");cb()};$("askNo").onclick=()=>$("ask").classList.remove("on");}
+function doRestart(){
+ if(typeof closeScan==="function")closeScan();clearInterval(lookTimer);$("crime").classList.remove("on");$("talk").classList.remove("on");document.body.classList.remove("talking","searching");
+ S=fresh();S.xp=null;$("solveWin").classList.remove("on");document.body.classList.remove("solving");save();render();window.scrollTo(0,0);toast("Case restarted.");
+}
+function intro(){return `<div class="scene"><div class="top"><span class="badge">Case file</span><h2>${esc(CASE_TITLE)}</h2>${INTRO}${carryInfo()}</div>
+<div class="body"><div><p class="sub">Set up your table</p>
+<p class="hint">${SETUP} Scan cards with the 📷 Scan button, just like the real app (the first time you scan each card, tell the page which card it is – <b>Undo</b> fixes a wrong pick), or tap people and evidence here instead. Talking costs 5 minutes, looking around a crime scene gives you ${LOOK_SECONDS} seconds (the first look per visit is free, each extra look ${RELOOK_MIN} minutes), an expert's analysis 10 (asking the wrong expert 5), travel 20. When you know what happened, go to ${esc(PPL[CHIEF].name)} (${PPL[CHIEF].card}) or open the Solve tab.</p></div>
+<button class="btn" id="bStart">Open the case</button></div></div>`}
+function experts(){
+ return `<div class="scene"><div class="top"><span class="badge">☎</span><h2>Forensic contacts</h2><p>Call a contact from wherever you are, like in the real game – scan their board or tap them below. Then show them evidence or a person by scanning the card (or tapping it). It's up to you to work out who can help with what.</p></div><div class="body"><div class="grid">${Object.keys(EXP).map(x=>`<button class="pc" data-xp="${x}"><span class="num" style="font-size:22px">${XPICON[x]}</span><span><b>${esc(EXP[x].name)}</b><span>${esc(EXP[x].role)}</span></span></button>`).join("")}</div></div></div>`;
+}
+const XPICON={path:"✚",lab:"⚗",cyber:"⌨",crim:"☍"};
+const XPINTRO={path:"King here, down at the morgue. What have you got for me?",lab:"Forensic lab, Lou Chin speaking. Send it over and I'll take a look.",cyber:"Gloomerry. If it has a chip or a paper trail, I can read it.",crim:"Marshall. Tell me about a person and I'll tell you what kind of person they are. Or show me a pattern – I like patterns."};
+function openExpert(x){
+ if(S.talk)return toast("Finish the conversation first, then call your contact.");
+ S.xp=x;const k="xp:"+x;if(!S.asked[k]){S.asked[k]=1;note(EXP[x].name,XPINTRO[x])}drawExpert(XPINTRO[x]);save();
+}
+function closeExpert(){S.xp=null;$("talk").classList.remove("on");document.body.classList.remove("talking");render()}
+function expertAsk(t){
+ const x=S.xp,isP=!!PPL[t],k="x:"+x+":"+t;let line;
+ if(x==="crim"){
+  if(!isP){const a=ANALYSIS[t];if(a&&a[0]==="crim"){let gave="";const res=say(a[1]);if(!S.an[t]){S.an[t]=1;spend(10);note(EXP[x].name,EV[t].name+": "+res);applyU(AN_UNLOCK[t])}line=res}else{if(!S.asked[k]){S.asked[k]=1;spend(5)}line="Nothing for me in that. Bring me a person – or a pattern."}}
+  else{const pr=txt(PROFILE[t]||"Not much to go on there.");if(!S.an["crim:"+t]){S.an["crim:"+t]=1;spend(10);note("Harvey Marshall on "+PPL[t].name,pr)}line=pr}
+ }else if(isP){line="I analyse evidence, not people. Try Harvey for that."}
+ else{const a=ANALYSIS[t];
+  if(a&&a[0]===x){
+   let gave="";const res=say(a[1]);if(!S.an[t]){S.an[t]=1;spend(10);note(EXP[x].name,EV[t].name+": "+res);const g=GIVES[t];if(g&&!S.ev.includes(g[0])){note(EXP[x].name,g[1]);gave=" "+g[1];addEv(g[0])}applyU(AN_UNLOCK[t])}
+   line=res+gave;
+  }else{if(!S.asked[k]){S.asked[k]=1;spend(5)}line="Sorry, that's not my field."}
+ }
+ drawExpert(line,t);render(true);
+}
+function drawExpert(line,topic){
+ const x=S.xp,c=EXP[x];
+ const topics=x==="crim"?S.ppl.concat(S.ev):S.ev;
+ $("talkBox").innerHTML=`<div class="who"><span class="num pc" style="padding:0;display:grid;place-items:center;background:var(--paper);color:var(--paperInk);border-radius:8px;font:700 28px 'Barlow Condensed'">${XPICON[x]}</span><div><h3 style="font-size:28px">${esc(c.name)}</h3><span class="hint">${esc(c.role)}</span></div><button class="btn" id="bTalkScan" type="button">📷 Scan</button><button class="btn alt" id="bBye">Hang up</button></div>
+ <div class="say">${topic?`<span class="hint" style="color:#4d6461;display:block;font-size:13px">About ${esc(label(topic))}</span>`:""}<q>${esc(line)}</q></div>
+ ${pendingNote()}
+ <p class="sub">${x==="crim"?"Ask about someone, or show a pattern":"Show them evidence"} – scan the card or tap it</p>
+ <div class="chips">${topics.map(t=>`<button data-xq="${t}" class="${(S.an[t]&&ANALYSIS[t]&&ANALYSIS[t][0]===x)||S.an["crim:"+t]&&x==="crim"||S.asked["x:"+x+":"+t]?"asked":""}">${PPL[t]?`<b>${PPL[t].card}</b>`:EV[t]&&EV[t].card?`<b>#${EV[t].card}</b>`:""}${esc(label(t))}</button>`).join("")||'<span class="hint">Nothing to show yet.</span>'}</div>`;
+ $("talk").classList.add("on");document.body.classList.add("talking");
+ $("bTalkScan").onclick=startScan;$("bBye").onclick=closeExpert;
+ $("talkBox").querySelectorAll("[data-xq]").forEach(b=>b.onclick=()=>expertAsk(b.dataset.xq));
+ $("clock").textContent=hhmm(S.t);
+}
+function scene(){
+ const L=LOC[S.at],here=S.ppl.filter(p=>PPL[p].loc===S.at&&S.where[p]);
+ let h=`<div class="scene"><div class="top"><span class="badge">${L.letter}</span><span class="hint" style="display:inline">${esc(L.place)}</span><h2>${esc(L.name)}</h2><p>${esc(L.desc)}</p></div><div class="body">`;
+ if(S.at==="sy")h+=`<p class="hint" style="margin:0">Your forensic team can be called from anywhere – use the Experts tab or scan their boards.</p>`;
+ if(sceneAvail(S.at)){const looked=S.looked===S.at+":"+(S.visit||0);h+=`<div class="searchbox"><p class="sub">🔦 Crime scene – you get ${LOOK_SECONDS} seconds to look around. Remember what you see, then scan the evidence cards for those things. The first look on each visit is free; looking again takes ${RELOOK_MIN} minutes.</p>${looked?`<p style="margin:6px 0">You've looked around. Scan the evidence cards for what you saw${scanOK()?"":", or pick them by hand"}.</p><div class="row" style="gap:8px"><button class="btn" data-pickcat="1">Pick an evidence card</button><button class="btn alt" data-scene="1">Look again (+${RELOOK_MIN} min)</button></div>`:`<button class="btn" data-scene="1" style="font-size:18px;padding:12px 22px">Look around (${LOOK_SECONDS} s)</button>`}</div>`}
+ if(here.length)h+=`<div><p class="sub">People here – place their cards on the location board</p><div class="grid">${here.map(p=>pcard(p)).join("")}</div></div>`;
+ h+=`<div><p class="sub">Go somewhere else (20 min)</p><div class="grid">${S.locs.filter(l=>l!==S.at).map(l=>`<button class="loc" data-l="${l}"><span class="l">${LOC[l].letter}</span><span><b>${esc(LOC[l].name)}</b><br><em>${esc(LOC[l].place)}</em></span></button>`).join("")}</div></div>`;
+ return h+"</div></div>";
+}
+function map(){return `<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">${S.locs.map(l=>`<button class="loc ${l===S.at?"here":""}" data-l="${l}"><span class="l">${LOC[l].letter}</span><span><b>${esc(LOC[l].name)}</b><br><em>${esc(LOC[l].place)}</em></span><em>${l===S.at?"You are here":"20 min"}</em></button>`).join("")}</div><p class="hint" style="margin-top:12px">New places unlock as people mention them. Put each new location board on the table when it appears.</p>`}
+function people(){return `<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))">${S.ppl.map(p=>{const c=PPL[p];return `<div class="pc" style="cursor:default"><span class="num">${c.card}</span><span><b>${esc(c.name)}</b><span>${esc(c.role)}${c.loc?(S.where[p]?" · "+LOC[c.loc].name+" ("+LOC[c.loc].letter+")":" · whereabouts unknown"):""}</span></span></div>`}).join("")}</div><p class="hint" style="margin-top:12px">To question someone, travel to where they are and tap their card in “Here”.</p>`}
+function evid(){return S.ev.length?`<div style="display:grid;gap:10px">${S.ev.map(e=>`<div class="ev"><b>${EV[e].card?`<span class="badge">Item ${EV[e].card}</span>`:EV[e].cat?`<span class="badge">${esc(EV[e].cat)}</span>`:""}${esc(EV[e].name)}</b><p>${esc(txt(EV[e].desc))}</p>${EV[e].lead?`<p class="hint" style="margin:6px 0 0">🔎 Lead – someone can help you get this.</p>`:(S.an[e]?`<p class="an">${esc(EXP[ANALYSIS[e][0]].name)}: ${esc(txt(ANALYSIS[e][1]))}</p>`:`<p>Not analysed yet – send it to the right expert (Experts tab).</p>`)}</div>`).join("")}</div>`:`<p class="hint">No evidence yet.</p>`}
+function journal(){return `<div class="log">${S.journal.map(j=>`<p><b>${j.t} · ${esc(j.who)}</b><br>${esc(j.txt)}</p>`).join("")||'<p class="hint">Nothing yet.</p>'}</div>`}
+function solve(){
+ if(S.done)return result();
+ return `<div class="scene"><div class="top"><span class="badge">Solve</span><h2>Close the case</h2><p>${QUIZ.length} questions, one at a time. Answer each by scanning a card – a character card for “who”, a special item or evidence card for “what”. You can't change an answer once it's given, so talk it over first.</p></div><div class="body"><button class="btn" data-solve="1" style="font-size:18px;padding:12px 22px">${S.qi>0?"Continue the accusation":"Start the accusation"}</button></div></div>`;
+}
+function ansName(q,v){return q.type==="ppl"?(PPL[v]?PPL[v].name+" ("+PPL[v].card+")":"Someone else"):(EV[v]?EV[v].name+(EV[v].card?" ("+EV[v].card+")":""):"Something else")}
+function result(){
+ const right=QUIZ.filter((q,i)=>q.a.includes(S.ans[i])).length,mins=S.t-START,n=QUIZ.length;recordResult(right,n,mins);
+ const rank=right===n&&mins<=180?"Chief Inspector material":right>=n-1?"Solid detective work":right>=n-2?"Case closed – just about":"The Chief is not impressed";
+ return `<div class="scene"><div class="top"><span class="badge">Result</span><h2>${right} / ${n} correct</h2><p>Time on the case: ${Math.floor(mins/60)} h ${mins%60} min. <b>${rank}.</b></p></div><div class="body">
+ ${QUIZ.map((q,i)=>{const ok=q.a.includes(S.ans[i]);return `<p style="margin:0"><b style="color:${ok?"var(--acc)":"var(--warn)"}">${ok?"✓":"✗"}</b> ${esc(txt(q.q))} <span class="hint">– you said ${esc(ansName(q,S.ans[i]))}${ok?"":"; answer: "+esc(ansName(q,q.a[0]))}</span></p>`}).join("")}
+ <div class="say">${esc(SOLUTION)}</div><div class="row" style="gap:8px;flex-wrap:wrap">${NEXT?`<a class="btn" href="${NEXT.href}" style="text-decoration:none;display:inline-grid;place-items:center">Continue to ${esc(NEXT.title)} →</a>`:`<a class="btn" href="index.html" style="text-decoration:none;display:inline-grid;place-items:center">The end – back to all parts</a>`}<a class="btn alt" href="index.html" style="text-decoration:none;display:inline-grid;place-items:center">All parts</a><button class="btn alt" id="bReset">Play again</button></div></div></div>`;
+}
+function openSolve(){if(S.done){S.tab="solve";render();return}S.solving=true;S.talk=null;S.xp=null;$("talk").classList.remove("on");document.body.classList.remove("talking");drawSolve();save()}
+function drawSolve(){
+ const q=QUIZ[S.qi];const el=$("solveWin");el.classList.add("on");document.body.classList.add("solving");
+ if(!q){el.innerHTML=`<div class="sbox"><p class="sub">All answers given</p><h2>Ready to close the case?</h2>${QUIZ.map((qq,i)=>`<p style="margin:0">${i+1}. ${esc(txt(qq.q))} <b>${esc(ansName(qq,S.ans[i]))}</b></p>`).join("")}<div class="row" style="gap:8px;margin-top:12px"><button class="btn" id="sFinish">Close the case</button></div></div>`;
+  $("sFinish").onclick=()=>{S.done=true;S.solving=false;el.classList.remove("on");document.body.classList.remove("solving");S.tab="solve";render();window.scrollTo(0,0)};return}
+ const opts=q.type==="ppl"?S.ppl.filter(p=>p!==CHIEF):S.ev;
+ el.innerHTML=`<div class="sbox"><p class="sub">Question ${S.qi+1} of ${QUIZ.length}</p><h2>${esc(txt(q.q))}</h2>
+ <p class="hint">${q.type==="ppl"?"Scan the character card of your answer.":"Scan the special item or evidence card of your answer."}</p>
+ <div class="row" style="gap:8px"><button class="btn" id="sScan">📷 Scan your answer</button><button class="btn alt" id="sPick">Pick by hand</button><button class="btn alt" id="sLater">Not yet</button></div>
+ <div id="sOpts" class="chips" style="display:none">${opts.map(o=>`<button data-ans="${o}">${q.type==="ppl"?`<b>${PPL[o].card}</b>`:EV[o].card?`<b>#${EV[o].card}</b>`:""}${esc(q.type==="ppl"?PPL[o].name:EV[o].name)}</button>`).join("")}</div></div>`;
+ $("sScan").onclick=startScan;$("sPick").onclick=()=>{$("sOpts").style.display=""};
+ $("sLater").onclick=()=>{S.solving=false;el.classList.remove("on");document.body.classList.remove("solving");render()};
+ el.querySelectorAll("[data-ans]").forEach(b=>b.onclick=()=>giveAnswer(b.dataset.ans));
+}
+function giveAnswer(v){S.ans[S.qi]=v;S.qi++;save();toast("Answer given: "+ansName(QUIZ[S.qi-1],v));drawSolve()}
+function solveCard(kind,id){
+ const q=QUIZ[S.qi];if(!q)return toast("All questions are answered.");
+ if(q.type==="ppl"){if(kind==="none")return giveAnswer("none");if(kind!=="ppl")return toast("This question needs a character card.");return giveAnswer(id)}
+ if(kind==="item"||kind==="cat"){const list=kind==="item"?(S.ev.includes(id)?[id]:[]):S.ev.filter(e=>(EV[e].cat===id||EV[e].also===id));
+  if(!list.length)return toast("You haven't got anything like that.");if(list.length===1)return giveAnswer(list[0]);return choose("Which one do you mean?",list,giveAnswer)}
+ toast("This question needs a special item or evidence card.");
+}
+function drawTalk(line,topic){
+ const p=S.talk,c=PPL[p];
+ const topics=["self",...S.ppl.filter(x=>x!==p),...S.ev];
+ $("talkBox").innerHTML=`<div class="who"><span class="num pc" style="padding:0;display:grid;place-items:center;background:var(--paper);color:var(--paperInk);border-radius:8px;font:700 28px 'Barlow Condensed'">${c.card}</span><div><h3 style="font-size:28px">${esc(c.name)}</h3><span class="hint">${esc(c.role)}</span></div><button class="btn" id="bTalkScan" type="button">📷 Scan</button><button class="btn alt" id="bBye">Goodbye</button></div>
+ <div class="say">${topic?`<span class="hint" style="color:#4d6461;display:block;font-size:13px">About ${esc(label(topic))}</span>`:""}<q>${esc(line)}</q></div>
+ ${pendingNote()}
+ <p class="sub">Ask about… (5 min each the first time)</p>
+ <div class="chips">${topics.map(t=>`<button data-q="${t}" class="${S.asked[p+":"+t]?"asked":""}">${PPL[t]?`<b>${PPL[t].card}</b>`:EV[t]&&EV[t].card?`<b>#${EV[t].card}</b>`:""}${esc(t==="self"?"Themselves":label(t))}</button>`).join("")}</div>`;
+ $("talk").classList.add("on");document.body.classList.add("talking");
+ $("bTalkScan").onclick=startScan;
+ $("bBye").onclick=()=>{S.talk=null;$("talk").classList.remove("on");document.body.classList.remove("talking");render()};
+ $("talkBox").querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>ask(p,b.dataset.q));
+ if(p===CHIEF){$("talkBox").insertAdjacentHTML("beforeend",`<button class="btn" id="bAccuse" type="button" style="margin-top:12px;width:100%">I know who did it – name the killer</button>`);$("bAccuse").onclick=()=>{S.talk=null;$("talk").classList.remove("on");document.body.classList.remove("talking");openSolve()}}
+ $("clock").textContent=hhmm(S.t);
+}
+function bind(){
+ const m=$("main");
+ m.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>openTalk(b.dataset.p));
+ m.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>go(b.dataset.l));
+ m.querySelectorAll("[data-scene]").forEach(b=>b.onclick=openScene);
+ m.querySelectorAll("[data-pickcat]").forEach(b=>b.onclick=()=>{SC().classList.add("on");stopCam();scanUI("Which evidence card?",{pick:false});showPicker(null,"cats")});
+ m.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>analyse(b.dataset.a));
+ m.querySelectorAll("[data-xp]").forEach(b=>b.onclick=()=>openExpert(b.dataset.xp));
+ m.querySelectorAll("input[type=radio]").forEach(r=>r.onchange=()=>{S.ans[+r.name.slice(1)]=r.value;save()});
+ const bs=$("bSolve");if(bs)bs.onclick=()=>{if(Object.keys(S.ans).length<QUIZ.length)return toast("Answer every question first.");S.done=true;render()};
+ const br=$("bReset");if(br)br.onclick=()=>{S=fresh();render()};
+ m.querySelectorAll("[data-solve]").forEach(b=>b.onclick=openSolve);
+}
+
+/* SCENE */
+
+/* ===================== CRIME SCENE (look-around view) ===================== */
+const IMG_AR=2576/1449;
+let panoX=0,panoY=0,zoom=1,panoDrag=null;const ptrs=new Map();let pinch=null;
+function sceneOpen(){return $("crime").classList.contains("on")}
+let lookTimer=null,lookEnd=0;
+function scanOK(){return !!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)}
+function openScene(){
+ const P=PANO[S.at];if(!P)return;
+ const again=S.looked===S.at+":"+(S.visit||0);if(again){spend(RELOOK_MIN);note("Search","Looked around "+LOC[S.at].name+" again.")}
+ S.looked=S.at+":"+(S.visit||0);save();
+ $("crimeTitle").textContent=LOC[S.at].name;$("crime").classList.add("on");document.body.classList.add("searching");
+ $("panoTrack").innerHTML=`<div id="panoImg"><img src="${P.img}" alt="${esc(LOC[S.at].place)}" draggable="false"><svg class="ov" viewBox="0 0 2576 1449" preserveAspectRatio="none" aria-hidden="true">${P.ov||""}</svg></div>`;
+ panoX=null;panoY=null;zoom=fitZ();layoutPano();
+ lookEnd=Date.now()+LOOK_SECONDS*1000;clearInterval(lookTimer);tickLook();lookTimer=setInterval(tickLook,250);
+}
+function tickLook(){const left=Math.max(0,Math.ceil((lookEnd-Date.now())/1000));$("crimeInfo").textContent=`${left} s left – remember what you see`;$("crime").classList.toggle("hurry",left<=10);if(left<=0)closeScene(true)}
+function closeScene(timeUp){clearInterval(lookTimer);$("crime").classList.remove("on");document.body.classList.remove("searching");render();toast((timeUp===true?"Time's up! ":"")+"Now scan the evidence cards for what you saw.")}
+function panoW(){return $("pano").clientHeight*zoom*IMG_AR}
+function fitZ(){const vh=$("pano").clientHeight,vw=$("pano").clientWidth;return Math.min(1,vw/(vh*IMG_AR))}
+function layoutPano(){const vh=$("pano").clientHeight,vw=$("pano").clientWidth,h=vh*zoom,w=h*IMG_AR,mx=Math.max(0,w-vw),my=Math.max(0,h-vh);if(panoX===null)panoX=mx/2;if(panoY===null)panoY=my/2;panoX=Math.min(mx,Math.max(0,panoX));panoY=Math.min(my,Math.max(0,panoY));const im=$("panoImg");if(!im)return;im.style.width=w+"px";im.style.height=h+"px";$("panoTrack").style.transform=`translate(${w<vw?(vw-w)/2:-panoX}px,${h<vh?(vh-h)/2:-panoY}px)`;const f=fitZ();$("zoomOut").disabled=zoom<=f*1.01;$("zoomIn").disabled=zoom>=f*7.9}
+function zoomAt(z,cx,cy){const f=fitZ();z=Math.min(f*8,Math.max(f,z));const r=$("pano").getBoundingClientRect();if(cx==null){cx=r.width/2;cy=r.height/2}const px=(panoX+cx)/zoom,py=(panoY+cy)/zoom;zoom=z;panoX=px*zoom-cx;panoY=py*zoom-cy;layoutPano()}
+(function(){
+ const pano=$("pano");
+ const rel=e=>{const r=pano.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+ pano.addEventListener("pointerdown",e=>{if(e.target.closest("#panoL,#panoR,.zbtn"))return;ptrs.set(e.pointerId,[e.clientX,e.clientY]);try{pano.setPointerCapture(e.pointerId)}catch(_){}
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),z:zoom};if(panoDrag)panoDrag.moved=99}
+  else if(ptrs.size===1)panoDrag={x:e.clientX,y:e.clientY,sx:panoX,sy:panoY,moved:0}});
+ pano.addEventListener("pointermove",e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pinch&&ptrs.size>=2){const [a,b]=[...ptrs.values()];const r=pano.getBoundingClientRect();zoomAt(pinch.z*Math.hypot(a[0]-b[0],a[1]-b[1])/pinch.d,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top);return}
+  if(!panoDrag)return;const dx=e.clientX-panoDrag.x,dy=e.clientY-panoDrag.y;panoDrag.moved=Math.max(panoDrag.moved,Math.hypot(dx,dy));panoX=panoDrag.sx-dx;panoY=panoDrag.sy-dy;layoutPano()});
+ const up=e=>{if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);try{pano.releasePointerCapture(e.pointerId)}catch(_){}
+  if(ptrs.size<2)pinch=null;
+  if(ptrs.size===1){const [v]=[...ptrs.values()];panoDrag={x:v[0],y:v[1],sx:panoX,sy:panoY,moved:99};return}
+  const d=panoDrag;panoDrag=null;if(!d||d.moved>=8)return;
+};
+ pano.addEventListener("pointerup",up);pano.addEventListener("pointercancel",e=>{ptrs.delete(e.pointerId);pinch=null;panoDrag=null});
+ pano.addEventListener("wheel",e=>{e.preventDefault();const [cx,cy]=rel(e);zoomAt(zoom*Math.exp(-e.deltaY*0.002),cx,cy)},{passive:false});
+ pano.addEventListener("dblclick",e=>{const [cx,cy]=rel(e);zoomAt(zoom<fitZ()*1.5?fitZ()*3:fitZ(),cx,cy)});
+ $("zoomIn").onclick=()=>zoomAt(zoom*1.5);$("zoomOut").onclick=()=>zoomAt(zoom/1.5);
+ $("panoL").onclick=()=>{panoX-=$("pano").clientWidth*0.6;layoutPano()};$("panoR").onclick=()=>{panoX+=$("pano").clientWidth*0.6;layoutPano()};
+ $("crimeDone").onclick=()=>closeScene();
+ addEventListener("resize",()=>{if(sceneOpen())layoutPano()});
+})();
+
+/* ===================== CARD SCANNING ===================== */
+const MAPKEY="coc-cards-v2";let CMAP={};try{CMAP=JSON.parse(localStorage.getItem(MAPKEY))||{}}catch(e){}
+function saveMap(){try{localStorage.setItem(MAPKEY,JSON.stringify(CMAP))}catch(e){}}
+const DECK_LOCS=[["A","Westminster"],["B","The City"],["C","South Bank"],["D","Leicester Square & Hyde Park"],["E","Camden Town"],["F","Kensington & Chelsea"],["G","Notting Hill"],["H","Lambeth & Brixton"],["I","Location I"],["J","Southwark & Lewisham"],["K","Mayfair & Marylebone"],["L","Bloomsbury"]];
+const n2=n=>String(n).padStart(2,"0");
+function cardGroups(mode){
+ if(mode==="cats")return [["Evidence cards",CATS.map(c=>["cat:"+c,c])]];
+ return [
+  ["Location boards",[["loc:SY","Scotland Yard"],...DECK_LOCS.map(([l,n])=>["loc:"+l,l+" · "+n])]],
+  ["Character cards",Array.from({length:55},(_,i)=>["char:"+n2(i+1),n2(i+1)])],
+  ["Special item cards",Array.from({length:16},(_,i)=>["item:"+n2(i+1),"#"+n2(i+1)])],
+  ["Evidence cards",CATS.map(c=>["cat:"+c,c])],
+  ["Forensic contacts",[["exp:path","Doctor"],["exp:lab","Scientist"],["exp:cyber","Hacker"],["exp:crim","Criminologist"]]],
+  ["Anything else",[["none","Some other card"]]]
+ ];
+}
+/* turn a learned card into this case's id */
+function resolveCard(val){
+ const i=val.indexOf(":"),kind=i<0?val:val.slice(0,i),v=val.slice(i+1);
+ if(kind==="char"){const id=Object.keys(PPL).find(p=>PPL[p].card===v);return id?"ppl:"+id:"none"}
+ if(kind==="item"){const id=Object.keys(EV).find(e=>EV[e].card===v);return id?"item:"+id:"none"}
+ if(kind==="loc"){const id=v==="SY"?"sy":Object.keys(LOC).find(l=>LOC[l].letter===v);return id?"loc:"+id:"none"}
+ return val;
+}
+/* undo the last scan: restore the game as it was and forget the card if it was just learned */
+let undoSnap=null,undoTimer=null;
+function withUndo(code,learned,val){
+ undoSnap={S:JSON.stringify(S),code,learned};
+ handleCard(resolveCard(val));
+ const b=$("undoBar");b.classList.add("on");clearTimeout(undoTimer);undoTimer=setTimeout(()=>b.classList.remove("on"),9000);
+}
+function undoLast(){
+ if(!undoSnap)return;$("undoBar").classList.remove("on");
+ document.querySelectorAll(".evfly").forEach(e=>e.remove());flyQ.length=0;flying=false;
+ S=JSON.parse(undoSnap.S);if(undoSnap.learned&&undoSnap.code){delete CMAP[undoSnap.code];saveMap()}
+ undoSnap=null;$("talk").classList.remove("on");document.body.classList.remove("talking");
+ if(S.talk)drawTalk(txt(T[S.talk].intro));else if(S.xp)drawExpert(XPINTRO[S.xp]);
+ if(S.solving)drawSolve();
+ render(true);toast("Last scan undone"+(undoSnap===null?".":""));
+}
+let stream=null,timer=null,det=null,cnv=null,learnCode=null;
+const SC=()=>$("scan");
+function scanUI(msg,{video=false,rescan=false,pick=true}={}){$("scanMsg").textContent=msg;$("cam").classList.toggle("off",!video);$("bRescan").style.display=rescan?"":"none";$("bPick").style.display=pick?"":"none"}
+function loadJsQR(){return window.jsQR?Promise.resolve():new Promise((ok,no)=>{const t=document.createElement("script");t.src="jsQR.js";t.onload=ok;t.onerror=no;document.head.appendChild(t)})}
+function stopCam(){clearTimeout(timer);timer=null;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$("cam").srcObject=null}
+function closeScan(){stopCam();SC().classList.remove("on");$("scanPick").innerHTML="";learnCode=null}
+async function startScan(){
+ SC().classList.add("on");$("scanPick").innerHTML="";learnCode=null;
+ scanUI("Starting the camera…",{video:true});
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false})}
+ catch(e){const blocked=e&&e.name==="NotAllowedError";scanUI(blocked?"Camera access is blocked for this page. In Safari, tap the aA button in the address bar → Website Settings → Camera → Allow (or Ask), then reload the page. Inside the Claude app the camera never works – use Safari. Meanwhile you can pick the card by hand:":"No camera was found here. Open this page in Safari to scan. Meanwhile you can pick the card by hand:",{pick:false});showPicker(null);return}
+ const v=$("cam");v.srcObject=stream;try{await v.play()}catch(e){}
+ if(!det&&"BarcodeDetector" in window){try{det=new BarcodeDetector({formats:["qr_code"]})}catch(e){det=null}}
+ if(!det){try{await loadJsQR()}catch(e){stopCam();scanUI("Couldn't load the QR reader. Pick the card by hand:",{pick:false});showPicker(null);return}}
+ scanUI("Point the camera at the card's QR code.",{video:true});
+ tick();
+}
+async function tick(){
+ if(!stream)return;const v=$("cam");let code=null;
+ if(v.readyState>=2){
+  try{
+   if(det){const r=await det.detect(v);if(r&&r[0])code=r[0].rawValue}
+   else{const w=Math.min(640,v.videoWidth),h=Math.round(v.videoHeight*w/v.videoWidth);cnv=cnv||document.createElement("canvas");cnv.width=w;cnv.height=h;const x=cnv.getContext("2d",{willReadFrequently:true});x.drawImage(v,0,0,w,h);const r=jsQR(x.getImageData(0,0,w,h).data,w,h,{inversionAttempts:"attemptBoth"});if(r&&r.data)code=r.data}
+  }catch(e){}
+ }
+ if(code){found(code);return}
+ timer=setTimeout(tick,180);
+}
+function found(code){
+ stopCam();if(navigator.vibrate)navigator.vibrate(60);
+ if(CMAP[code]){closeScan();withUndo(code,false,CMAP[code]);return}
+ learnCode=code;scanUI("New card! Which card is this? You only need to tell me once per card.",{rescan:true,pick:false});showPicker(code);
+}
+function showPicker(code,mode){
+ scanUI($("scanMsg").textContent,{rescan:!!stream||!!code,pick:false});
+ $("scanPick").innerHTML=cardGroups(mode).map(([g,opts])=>`<p class="grp">${esc(g)}</p><div class="row">${opts.map(o=>`<button type="button" data-card="${esc(o[0])}">${esc(o[1])}</button>`).join("")}</div>`).join("");
+ $("scanPick").querySelectorAll("[data-card]").forEach(b=>b.onclick=()=>{const val=b.dataset.card;if(code){CMAP[code]=val;saveMap()}closeScan();withUndo(code,!!code,val)});
+}
+function choose(title,ids,cb){
+ SC().classList.add("on");scanUI(title,{pick:false});
+ $("scanPick").innerHTML=`<div class="row">${ids.map(e=>`<button type="button" data-e="${e}">${esc(EV[e].name)}</button>`).join("")}</div>`;
+ $("scanPick").querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{closeScan();cb(b.dataset.e)});
+}
+function useEvidence(e){
+ if(S.talk){ask(S.talk,e);return}
+ S.tab="ev";render();toast(EV[e].name+(S.an[e]?" – results are in the Evidence tab.":" – not analysed yet. Call a forensic contact and show them this."));
+}
+function handleCard(val){
+ const i=val.indexOf(":"),kind=i<0?val:val.slice(0,i),id=val.slice(i+1);
+ if(S.solving)return solveCard(kind,id);
+ if(S.xp){
+  if(kind==="exp"){if(id!==S.xp){S.xp=null;openExpert(id)}return}
+  if(kind==="ppl")return expertAsk(id);
+  if(kind==="item"||kind==="cat"){const list=kind==="item"?(S.ev.includes(id)?[id]:[]):S.ev.filter(e=>(EV[e].cat===id||EV[e].also===id));
+   if(!list.length)return drawExpert("You haven't got anything like that yet. Find it or get it from someone first, then call me back.");
+   if(list.length===1)return expertAsk(list[0]);return choose("Which one do you mean?",list,expertAsk)}
+  return drawExpert("I can't help with that.");
+ }
+ if(kind==="loc"){
+  if(!S.locs.includes(id))return toast("You don't know about that place yet.");
+  if(id===S.at)return toast("You're already at "+LOC[id].name+".");
+  if(S.talk){S.talk=null;$("talk").classList.remove("on");document.body.classList.remove("talking")}
+  go(id);return}
+ if(kind==="ppl"){
+  if(S.talk){ask(S.talk,!S.ppl.includes(id)?"other":id===S.talk?"self":id);return}
+  if(!S.ppl.includes(id))return toast("Nobody you know has that card yet.");
+  if(!PPL[id].loc)return toast(PPL[id].name+" is the victim. Ask people about him by scanning his card while you talk.");
+  if(!S.where[id])return toast("You don't know where to find "+PPL[id].name+" yet.");
+  if(PPL[id].loc!==S.at)return toast(PPL[id].name+" is at "+LOC[PPL[id].loc].name+".");
+  openTalk(id);return}
+ if(kind==="cat"&&!S.talk&&sceneAvail(S.at)){
+  if(S.looked!==S.at+":"+(S.visit||0))return toast("Look around the scene first.");
+  return sceneCard(id)}
+ if(kind==="item"||kind==="cat"){
+  const list=kind==="item"?(S.ev.includes(id)?[id]:[]):S.ev.filter(e=>(EV[e].cat===id||EV[e].also===id));
+  if(!list.length){if(S.talk){const c=kind==="cat"?id:(EV[id]&&(EV[id].also||EV[id].cat));ask(S.talk,c?"cat:"+c:"other");return}return toast("You haven't found anything like that yet.")}
+  if(list.length===1)return useEvidence(list[0]);
+  return choose("Which one do you mean?",list,useEvidence)}
+ if(kind==="exp")return openExpert(id);
+ if(S.talk){ask(S.talk,"other");return}
+ toast("That card isn't part of this case.");
+}
+$("scanFab").onclick=startScan;
+$("bUndo").onclick=undoLast;
+$("bUndoScan").onclick=()=>{closeScan();if(undoSnap)undoLast();else toast("Nothing to undo.")};
+$("bScanClose").onclick=closeScan;
+$("bPick").onclick=()=>{stopCam();scanUI("Which card?",{pick:false});showPicker(null)};
+$("bRescan").onclick=startScan;
+$("bForget").onclick=()=>askYes("Forget every card the scanner has learned? You'll need to identify each card again the next time you scan it.","Forget",()=>{CMAP={};saveMap();toast("Card memory cleared.")});
+$("talk").addEventListener("click",e=>{if(e.target.id==="talk"){S.talk=null;S.xp=null;$("talk").classList.remove("on");document.body.classList.remove("talking");render()}});
+
+function start(d){if(d&&d.S&&d.S.t)S=Object.assign(fresh(),d.S);else load();render();if(S.talk)drawTalk(txt(T[S.talk].intro));if(S.solving)drawSolve()}
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

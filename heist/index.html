@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ninth Hour: a three-part case</title>
+<meta name="claude:search" content="The Ninth Hour: a free three-part custom campaign for the Chronicles of Crime base game – a blast at a closed Tube station, fake bomb scares in the City and a gold vault robbery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d1719;--card:#172a2d;--line:#28413f;--ink:#eaf3f0;--mut:#9db5b0;--acc:#6fe3c1;--warn:#ff7a66}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2{font-family:"Barlow Condensed",Inter,sans-serif;margin:0;line-height:1.05}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 16px 60px}
+header{display:grid;gap:10px;margin-bottom:26px}
+header h1{font-size:clamp(44px,8vw,78px);letter-spacing:.01em}
+header h1 span{color:var(--acc)}
+header p{margin:0;color:var(--mut);max-width:64ch}
+.parts{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.part{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.part .pic{aspect-ratio:16/9;background-size:cover;background-position:center;position:relative}
+.part .pic b{position:absolute;left:12px;top:12px;background:#0d1719d9;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font:700 15px "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.part .body{padding:16px;display:grid;gap:10px;align-content:start}
+.part h2{font-size:32px}
+.part p{margin:0;color:var(--mut)}
+.status{font-weight:600;color:var(--ink)!important}
+.status.done{color:var(--acc)!important}
+.btn{display:inline-grid;place-items:center;min-height:46px;padding:0 20px;border-radius:10px;background:var(--acc);color:#062019;font-weight:700;text-decoration:none;justify-self:start}
+.note{margin-top:26px;color:var(--mut);font-size:14px;display:grid;gap:8px;max-width:70ch}
+button.reset{font:inherit;background:transparent;color:var(--mut);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;justify-self:start}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <h1>The <span>Ninth</span> Hour</h1>
+ <p>A custom three-part case for the <b>Chronicles of Crime</b> base game. A blast in a closed Tube station, a terror group nobody has heard of, and bomb scares that keep emptying the City of London. Each part takes about an hour, and what you find carries over to the next.</p>
+</header>
+<div class="parts" id="parts"></div>
+<div class="note">
+ <p>Play the parts in order on the same device and browser, so your case file carries over. You can also start any part on its own, and you'll get the standard case file.</p>
+ <p>You need the base game's character cards, location boards, special item and evidence cards. Scan them with the 📷 button in each part, or tap them on screen.</p>
+ <button class="reset" id="reset" type="button">Reset the whole campaign</button>
+</div>
+</div>
+<script>
+const PARTS=[
+ {n:1,key:"coc-heist-1",href:"part1.html",img:"img/tube.jpg",title:"Aldwych",blurb:"Monday, 06:30. An explosion in a Tube station that closed thirty years ago. One worker dead, and a claim from a group called the Ninth Hour."},
+ {n:2,key:"coc-heist-2",href:"part2.html",img:"img/street.jpg",title:"Threadneedle Street",blurb:"Wednesday, 19:00. The third fake bomb in two days clears Bank junction again. Somebody is rehearsing."},
+ {n:3,key:"coc-heist-3",href:"part3.html",img:"img/vault.jpg",title:"The Vault",blurb:"Good Friday, 08:00. Armed police guarded the bank's door all night. The vault is empty anyway."}
+];
+function get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function draw(){
+ const R=get("coc-heist-results")||{};
+ document.getElementById("parts").innerHTML=PARTS.map(p=>{
+  const s=get(p.key),r=R[p.n];
+  let st="Not started",cls="",cta="Play";
+  if(s&&s.done&&r){st=`Solved – ${r.right} / ${r.n} correct in ${Math.floor(r.mins/60)} h ${r.mins%60} min`;cls="done";cta="Look back"}
+  else if(s&&s.started){st="In progress";cta="Continue"}
+  return `<article class="part"><div class="pic" style="background-image:url('${p.img}')"><b>Part ${p.n}</b></div><div class="body"><h2>${p.title}</h2><p>${p.blurb}</p><p class="status ${cls}">${st}</p><a class="btn" href="${p.href}">${cta}</a></div></article>`}).join("");
+}
+document.getElementById("reset").onclick=()=>{if(!document.getElementById("reset").dataset.sure){document.getElementById("reset").dataset.sure=1;document.getElementById("reset").textContent="Tap again to erase all three saves";return}
+ PARTS.forEach(p=>{try{localStorage.removeItem(p.key)}catch(e){}});try{localStorage.removeItem("coc-heist-results")}catch(e){}
+ document.getElementById("reset").textContent="Campaign reset";delete document.getElementById("reset").dataset.sure;draw()};
+draw();
+</script>
+</body>
+</html>
