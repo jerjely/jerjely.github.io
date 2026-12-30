@@ -557,10 +557,13 @@ function analyse(id){
 }
 function openTalk(p){S.talk=p;const k=p+":intro";const line=say(T[p].intro);if(!S.asked[k]){S.asked[k]=1;spend(5);note(PPL[p].name,line);applyU(UNLOCK[k])}drawTalk(line);save()}
 function applyU(u){if(!u)return;(u.loc||[]).forEach(addLoc);(u.ppl||[]).forEach(addPpl);(u.ev||[]).forEach(addEv);(u.scene||[]).forEach(openSceneFor)}
+function chipAsked(p,t){const af=(typeof AFTER!=="undefined"&&AFTER[p]&&AFTER[p].when.some(w=>S.asked[w]))?AFTER[p].T:null;return af&&af[t]?!!S.asked[p+":"+t+":after"]:!!S.asked[p+":"+t]}
 function ask(p,topic){
- const d=T[p],k=p+":"+topic,first=!S.asked[k];
+ const af=(typeof AFTER!=="undefined"&&AFTER[p]&&AFTER[p].when.some(w=>S.asked[w]))?AFTER[p].T:null;
+ const late=!!(af&&af[topic]&&!topic.startsWith("cat:"));
+ const d=T[p],k=p+":"+topic+(late?":after":""),first=!S.asked[k];
  const ct=topic.startsWith("cat:")&&CATTALK[p]?CATTALK[p][topic.slice(4)]:null;
- const raw=ct?ct[0]:(d[topic]||d.default),known=!!(ct||d[topic]);
+ const raw=ct?ct[0]:late?af[topic]:(d[topic]||d.default),known=!!(ct||late||d[topic]);
  const line=say(raw);
  if(first){S.asked[k]=1;spend(5);if(known)note(PPL[p].name+" on "+label(topic),line)}
  if(ct){if(ct[1])addEv(ct[1]);if(ct[2])openSceneFor(ct[2])}
@@ -688,7 +691,7 @@ function drawTalk(line,topic){
  <div class="say">${topic?`<span class="hint" style="color:#4d6461;display:block;font-size:13px">About ${esc(label(topic))}</span>`:""}<q>${esc(line)}</q></div>
  ${pendingNote()}
  <p class="sub">Ask about… (5 min each the first time)</p>
- <div class="chips">${topics.map(t=>`<button data-q="${t}" class="${S.asked[p+":"+t]?"asked":""}">${PPL[t]?`<b>${PPL[t].card}</b>`:EV[t]&&EV[t].card?`<b>#${EV[t].card}</b>`:""}${esc(t==="self"?"Themselves":label(t))}</button>`).join("")}</div>`;
+ <div class="chips">${topics.map(t=>`<button data-q="${t}" class="${chipAsked(p,t)?"asked":""}">${PPL[t]?`<b>${PPL[t].card}</b>`:EV[t]&&EV[t].card?`<b>#${EV[t].card}</b>`:""}${esc(t==="self"?"Themselves":label(t))}</button>`).join("")}</div>`;
  $("talk").classList.add("on");document.body.classList.add("talking");
  $("bTalkScan").onclick=startScan;
  $("bBye").onclick=()=>{S.talk=null;$("talk").classList.remove("on");document.body.classList.remove("talking");render()};
